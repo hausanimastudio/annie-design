@@ -1,0 +1,29 @@
+{
+  "_comment": "Placeholder palette until Annie's brand exists (T13). Key names are the board.py contract: 'gold' is the accent slot, 'navy' the dark-surface slot. Indochine-leaning: indigo surface, teak accent, warm paper.",
+  "colors": {
+    "paper": "#f7f3ec",
+    "ink": "#1f1d1a",
+    "body": "#3c3934",
+    "muted": "#8b8378",
+    "border": "#dcd4c6",
+    "panel": "#ffffff",
+    "gold": "#b5612f",
+    "gold_bright": "#d9c9a8",
+    "gold_pale": "#efe6d4",
+    "navy": "#1f2f4a",
+    "navy_deep": "#15202f",
+    "navy_border": "#33456b",
+    "up": "#3d7a52",
+    "down": "#a91b20",
+    "open": "#8b8378"
+  },
+  "fonts": {
+    "display": "'Cormorant Garamond', Georgia, serif",
+    "sans": "'Instrument Sans', system-ui, sans-serif",
+    "mono": "ui-monospace, monospace"
+  },
+  "font_links": [
+    "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+  ],
+  "logo_svg": "<span class=\"wordmark\" style=\"font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;letter-spacing:.02em\">Annie Tanampai Design</span>"
+}

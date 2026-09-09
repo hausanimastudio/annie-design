@@ -1,0 +1,26 @@
+# Secrets - never
+.env
+.env.*
+credentials.json
+token.json
+*.pem
+
+# Third-party listing photos and any lead / contact dumps are PII and copyrighted
+# material belonging to other hosts. They stay local (D10 in annie-design-plan.md).
+pilot/*/photos/
+pilot/*/competitors/*/photos/
+leads/
+*.csv
+*.xlsx
+
+# Generated image-pipeline output stays local until curated
+pipeline/output/
+
+# Tooling
+node_modules/
+__pycache__/
+.claude/
+.vercel
+*.log
+.DS_Store
+Thumbs.db

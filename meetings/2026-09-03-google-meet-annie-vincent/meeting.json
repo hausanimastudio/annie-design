@@ -1,0 +1,30 @@
+{
+  "title": "Google Meet - is there a business here, and how would it work",
+  "date": "2026-09-03",
+  "location": "Google Meet (Annie in Belgium, Vincent in Thailand)",
+  "duration": "approx. 36 minutes",
+  "source": "Google Meet auto-transcript (named speakers, block timestamps every ~90s)",
+  "speakers": {
+    "Annie Tanampai": "Annie",
+    "Vincent Le": "Vincent"
+  },
+  "speakerDefault": "Unknown",
+  "attendees": [
+    "Annie Tanampai - founder, interior designer, Airbnb host",
+    "Vincent Le - advisor on offer, automation and lead generation"
+  ],
+  "notes": [
+    "Google Meet labels speakers by account name, so no diarization map was needed; the two names in the export are the two people on the call. Confirmed against the export by Vincent's session, 2026-09-09.",
+    "Meet's transcription is rough: speakers are interleaved mid-sentence, filler is kept, and a few names are mangled. Only unambiguous proper nouns are repaired; garbled prose is left as it came.",
+    "The transcript names a third Airbnb host as a comparison. That person was not on the call."
+  ],
+  "termFixes": {
+    "Shang Mai": "Chiang Mai",
+    "Shiang Mai": "Chiang Mai",
+    "too claw": "Claude",
+    "codeex": "Codex",
+    "Grock": "Grok",
+    "seed dream": "Seedream",
+    "verselle": "Vercel"
+  }
+}
