@@ -1,0 +1,22 @@
+{
+  "_comment": "Annie's side of every proposal. Placeholder copy written 2026-09-09 by Vincent's session from the source of truth; Annie rewrites it in her own voice (T14) and the name changes when Q1 is answered. Tiers are illustrative until T9/Q2 settle them.",
+  "name": "Annie Tanampai Design",
+  "headline": "I style small places so they book.",
+  "bio": "I am an interior designer and an Airbnb host. My own place in Bangkok is styled in an Indochine vintage direction and it books steadily against plainer neighbours, which is what got me thinking about everyone else's listings. I work remotely: you send me your photos, I send you back a plan you can execute yourself, room by room, with the exact pieces and where they go.",
+  "proof": "The listings I have styled include The Heritage House & Garden in Chiang Mai, a Superhost property with multiple listings and consistently strong reviews.",
+  "offer_headline": "A design plan you can execute yourself, delivered remotely.",
+  "offer_summary": "No renovation, no contractor. I work with what you have where it works, tell you what to remove, and give you a short list of pieces to add. Then you shoot the rooms again and the listing starts earning what it should.",
+  "tiers": [
+    { "name": "One room", "what": "A full styling plan for the room that matters most, usually the one guests see first in your photos.", "price": "From USD 100" },
+    { "name": "Whole home", "what": "Every room, one coherent look, a shopping list, and a photo plan for the reshoot.", "price": "Quoted after the call" }
+  ],
+  "benefits": [
+    { "title": "The photos start selling", "text": "Guests choose with their eyes in three seconds. Styled rooms stop the scroll; unstyled ones get skipped." },
+    { "title": "Charge what the house is worth", "text": "A listing that looks considered does not need a discount to fill. That is the difference between a nightly rate you set and one you keep cutting." },
+    { "title": "Better guests", "text": "The look of a place is a filter. It tells the right people this is for them and quietly tells the wrong people it is not." },
+    { "title": "You keep control", "text": "You execute at your own pace and budget. I make the decisions easy; you make the purchases." }
+  ],
+  "cta_headline": "Thirty minutes, free, and I will tell you exactly what I would change first.",
+  "cta_text": "No obligation. If it makes sense, we go from there. If not, you keep the audit above.",
+  "contact_line": "Annie Tanampai · WhatsApp or Google Meet · contact details to be added"
+}

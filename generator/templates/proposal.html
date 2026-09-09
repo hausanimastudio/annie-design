@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ copy.short_title }} · a design proposal from {{ annie.name }}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper:#f7f3ec; --panel:#fff; --ink:#1f1d1a; --body:#3c3934; --muted:#8b8378;
+    --border:#dcd4c6; --accent:#b5612f; --surface:#1f2f4a; --pale:#efe6d4;
+    --fix:#a91b20; --keep:#3d7a52;
+  }
+  * { box-sizing:border-box; }
+  html { background:var(--paper); }
+  body { margin:0; font:15px/1.55 'Instrument Sans', system-ui, sans-serif; color:var(--body); }
+  .page { max-width:820px; margin:0 auto; padding:0 28px 64px; }
+  h1,h2,h3 { font-family:'Cormorant Garamond', Georgia, serif; color:var(--ink); font-weight:600; letter-spacing:.01em; margin:0 0 .35em; }
+  h1 { font-size:42px; line-height:1.05; }
+  h2 { font-size:28px; margin-top:0; padding-top:12px; border-top:1px solid var(--accent); }
+  h3 { font-size:20px; }
+  p { margin:0 0 1em; }
+  .eyebrow { font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:500; margin-bottom:6px; }
+  .muted { color:var(--muted); }
+  section { margin:44px 0 0; }
+
+  .masthead { display:flex; justify-content:space-between; align-items:baseline; padding:26px 0 18px; border-bottom:1px solid var(--border); }
+  .wordmark { font-family:'Cormorant Garamond', Georgia, serif; font-size:20px; font-weight:600; color:var(--ink); }
+  .hero { margin-top:28px; display:grid; grid-template-columns:1.1fr .9fr; gap:28px; align-items:end; }
+  .hero img { width:100%; aspect-ratio:4/5; object-fit:cover; display:block; }
+  .lead { font-size:17px; }
+
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .card { background:var(--panel); border:1px solid var(--border); padding:18px 20px; }
+  .card h3 { margin-top:0; }
+  .tag { display:inline-block; font-size:11px; letter-spacing:.1em; text-transform:uppercase; padding:2px 8px; border:1px solid currentColor; margin-right:8px; vertical-align:middle; }
+  .tag.fix { color:var(--fix); } .tag.keep { color:var(--keep); } .tag.lead { color:var(--accent); }
+
+  .finding { display:grid; grid-template-columns:96px 1fr; gap:14px; padding:12px 0; border-top:1px solid var(--border); }
+  .finding:first-of-type { border-top:0; }
+  .finding img { width:96px; height:72px; object-fit:cover; display:block; }
+  .finding .nothumb { width:96px; height:72px; background:var(--pale); }
+  .finding b { color:var(--ink); }
+
+  .pair { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:18px 0 26px; }
+  .pair figure { margin:0; }
+  .pair img, .pair .placeholder { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:var(--pale); }
+  .pair .placeholder { display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:13px; text-align:center; padding:16px; border:1px dashed var(--border); }
+  figcaption { font-size:12.5px; color:var(--muted); margin-top:6px; }
+  figcaption b { color:var(--ink); font-weight:500; }
+
+  .steps { counter-reset:s; list-style:none; padding:0; margin:0; }
+  .steps li { counter-increment:s; display:grid; grid-template-columns:36px 1fr; gap:10px; padding:10px 0; border-top:1px solid var(--border); }
+  .steps li::before { content:counter(s); font-family:'Cormorant Garamond', serif; font-size:24px; color:var(--accent); line-height:1; }
+  .cta { background:var(--surface); color:#fff; padding:28px 30px; margin-top:44px; }
+  .cta h2 { color:#fff; border-top:0; padding-top:0; }
+  .cta a { color:#fff; }
+  .btn { display:inline-block; background:var(--accent); color:#fff; text-decoration:none; padding:11px 18px; font-weight:500; margin-top:8px; }
+  .draft { background:#fff7e6; border:1px solid #e8c98a; color:#7a5a12; padding:10px 14px; font-size:13px; margin-top:22px; }
+  @media print {
+    html { background:#fff; } .page { padding:0 10mm; max-width:none; }
+    section { break-inside:avoid; } .pair { break-inside:avoid; } .draft { display:none; }
+  }
+  @media (max-width:640px) { .hero, .grid2, .pair { grid-template-columns:1fr; } h1 { font-size:34px; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="masthead">
+    <span class="wordmark">{{ annie.name }}</span>
+    <span class="muted">A design proposal for {{ copy.short_title }}</span>
+  </div>
+
+  {% if lead.status in ('new','profiled','audited','proposal_drafted') %}
+  <div class="draft">
+    <b>Draft.</b> Generated from the lead profile on {{ lead.provenance[-1].date if lead.provenance else '' }}.
+    {% if not audit.has_designer_notes %}Designer notes are not in yet, so the room-by-room audit below is thin. {% endif %}
+    {% if pairs and pairs[0].status == 'stub' %}Before/after images are placeholders until the image stage is built.{% endif %}
+  </div>
+  {% endif %}
+
+  <div class="hero">
+    <div>
+      <div class="eyebrow">{{ copy.property_line }}</div>
+      <h1>{{ copy.short_title }} deserves photos that book it.</h1>
+      <p class="lead">{{ copy.greeting }} {{ copy.found_line }} and I could not scroll past it. The house itself is a gift.
+        The photos are not doing it justice, and I think that is the whole reason it is not booking yet.</p>
+      {% for h in copy.hook_lines %}<p>{{ h }}</p>{% endfor %}
+    </div>
+    {% if hero_uri %}<img src="{{ hero_uri }}" alt="{{ copy.short_title }}, exterior">{% endif %}
+  </div>
+
+  <section>
+    <div class="eyebrow">Who I am</div>
+    <h2>{{ annie.headline }}</h2>
+    <p>{{ annie.bio }}</p>
+    {% if annie.proof %}<p class="muted">{{ annie.proof }}</p>{% endif %}
+  </section>
+
+  <section>
+    <div class="eyebrow">What I do</div>
+    <h2>{{ annie.offer_headline }}</h2>
+    <p>{{ annie.offer_summary }}</p>
+    <div class="grid2">
+      {% for t in annie.tiers %}
+      <div class="card"><h3>{{ t.name }}</h3><p>{{ t.what }}</p><p class="muted">{{ t.price }}</p></div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">The audit</div>
+    <h2>{{ copy.opening_headline }}</h2>
+    <p>{{ copy.opening_detail }}</p>
+    {% if copy.host_proof %}<p>{{ copy.host_proof }}</p>{% endif %}
+    {% if copy.keeps %}
+    <p><b>What already works and must stay:</b> {{ copy.keeps | join('; ') }}.</p>
+    {% endif %}
+
+    {% for r in audit.rooms if r.room not in ('listing',) %}
+    <h3 style="margin-top:22px;text-transform:capitalize">{{ r.name }}</h3>
+    {% for f in r.findings %}
+    <div class="finding">
+      {% if f.thumb_uri %}<img src="{{ f.thumb_uri }}" alt="">{% else %}<div class="nothumb"></div>{% endif %}
+      <div><span class="tag {{ f.severity }}">{{ f.severity }}</span><b>{{ f.headline }}</b><br>{{ f.detail }}</div>
+    </div>
+    {% endfor %}
+    {% endfor %}
+    {% for r in audit.rooms if r.room == 'listing' %}{% for f in r.findings if f.severity != 'lead' %}
+    <div class="finding"><div class="nothumb"></div><div><span class="tag {{ f.severity }}">{{ f.severity }}</span><b>{{ f.headline }}</b><br>{{ f.detail }}</div></div>
+    {% endfor %}{% endfor %}
+  </section>
+
+  <section>
+    <div class="eyebrow">The solution</div>
+    <h2>{{ copy.direction }}</h2>
+    {% if copy.priorities %}
+    <ol class="steps">{% for p in copy.priorities %}<li><span>{{ p }}</span></li>{% endfor %}</ol>
+    {% else %}
+    <p class="muted">Room priorities are set with you on the call.</p>
+    {% endif %}
+  </section>
+
+  <section>
+    <div class="eyebrow">Why it is worth it</div>
+    <h2>Better photos are a marketing spend, not a renovation.</h2>
+    <div class="grid2">
+      {% for b in annie.benefits %}<div class="card"><h3>{{ b.title }}</h3><p>{{ b.text }}</p></div>{% endfor %}
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Before and after</div>
+    <h2>Your rooms, restyled.</h2>
+    <p>Same rooms, same furniture budget in mind, styled the way I would shoot them.</p>
+    {% for pr in pairs %}
+    <div class="pair">
+      <figure>{% if pr.before_uri %}<img src="{{ pr.before_uri }}" alt="">{% else %}<div class="placeholder">before</div>{% endif %}<figcaption><b>Before</b> · {{ pr.room.replace('_',' ') }}</figcaption></figure>
+      <figure>{% if pr.after_uri %}<img src="{{ pr.after_uri }}" alt="">{% else %}<div class="placeholder">After image pending: the image stage is stubbed (T3).</div>{% endif %}<figcaption><b>After</b>{% if pr.model %} · {{ pr.model }}{% endif %}</figcaption></figure>
+    </div>
+    {% endfor %}
+  </section>
+
+  <div class="cta">
+    <div class="eyebrow" style="color:#e8c98a">Next step</div>
+    <h2>{{ annie.cta_headline }}</h2>
+    <p>{{ annie.cta_text }}</p>
+    {% if lead.outreach and lead.outreach.cta_url %}<a class="btn" href="{{ lead.outreach.cta_url }}">Book the free 30-minute call</a>{% endif %}
+    <p style="margin-top:14px">{{ annie.contact_line }}</p>
+  </div>
+
+</div>
+</body>
+</html>

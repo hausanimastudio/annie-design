@@ -1,0 +1,123 @@
+{
+  "id": "example-host",
+  "status": "profiled",
+  "contact": {
+    "display_name": "Host first name",
+    "greeting_name": "Host first name",
+    "role": "unknown",
+    "location": "Bangkok",
+    "languages": [],
+    "found_via": {
+      "platform": "facebook_group",
+      "name": "Airbnb Thailand",
+      "url": "https://facebook.com/groups/<group>/posts/<id>",
+      "date": "2026-09-08",
+      "by": "Annie"
+    },
+    "channels": [
+      {
+        "type": "facebook_profile",
+        "value": "https://facebook.com/<profile>",
+        "source": "group post",
+        "verified": false,
+        "preferred": true
+      }
+    ],
+    "signals": [
+      {
+        "type": "cross_posting",
+        "evidence": "One quotable line of evidence.",
+        "date": "2026-09-09"
+      },
+      {
+        "type": "discounting",
+        "evidence": "One quotable line of evidence.",
+        "date": "2026-09-09"
+      },
+      {
+        "type": "no_reviews",
+        "evidence": "One quotable line of evidence.",
+        "date": "2026-09-09"
+      }
+    ],
+    "voice": {
+      "tone": "",
+      "sample_lines": []
+    },
+    "brand": {
+      "name": "Their listing brand if any",
+      "colors": [
+        "#hex"
+      ],
+      "logo_url": "",
+      "fonts": []
+    },
+    "notes": "Free text about the person."
+  },
+  "properties": [
+    {
+      "url": "https://www.airbnb.com/rooms/<listing-id>",
+      "platform": "airbnb",
+      "pricing": {
+        "currency": "THB",
+        "nightly": 1566,
+        "nightly_discounted": 1253,
+        "dates": "2026-10-14 to 2026-10-17",
+        "recorded_at": "2026-09-09"
+      },
+      "annie_notes": {
+        "1": "One line per photo index: what is wrong, or start with 'Keep' for what works."
+      },
+      "competitors": [
+        {
+          "url": "https://www.airbnb.com/rooms/<id>",
+          "title": "Competitor title",
+          "why": "Why it competes",
+          "does_better": "Annie's one line",
+          "pricing": {
+            "currency": "THB",
+            "nightly": null,
+            "dates": "2026-10-14 to 2026-10-17"
+          },
+          "rating": null,
+          "review_count": null
+        }
+      ],
+      "listing": {
+        "_comment": "Filled by generator/scrape_listing.py; do not hand-edit."
+      }
+    }
+  ],
+  "design_brief": {
+    "direction": "Let the blue house set the palette inside too: white walls, one accent blue, warm wood and rattan, plain linen, and nothing patterned that fights the breeze blocks and the tall windows.",
+    "keep": [
+      "the exterior and its blue-and-white breeze-block language",
+      "the tall glass door onto the courtyard",
+      "the queen bed frame",
+      "the tiled bathroom"
+    ],
+    "priorities": [
+      "Living room and dining: one palette, remove the plastic table cover, the lace, the clock and the fan from the shot; open the curtain to show the breeze-block courtyard wall.",
+      "Bedroom 1: plain white bedding with one blue accent, clothes rail out of frame, curtains that match the walls, shoot from the door so the aircon and consumer box are not the subject.",
+      "Kitchen: clear the counters and the tops of the cabinets, replace the sink skirts with simple doors, shoot with the light on and the door open.",
+      "Bedroom 2 and bathroom: one set of plain sheets, remove the coloured accessories, shoot from the doorway."
+    ],
+    "reference_images": [],
+    "budget_signal": "Around THB 1,250 to 1,570 a night: modest. Plan around styling and removal rather than purchases."
+  },
+  "outreach": {
+    "language": "en",
+    "channel": "facebook_profile",
+    "hooks": [
+      "Something specific to them that proves this was written for them"
+    ],
+    "cta_url": "https://<booking-link>"
+  },
+  "provenance": [
+    {
+      "date": "YYYY-MM-DD",
+      "by": "Annie",
+      "what": "Found via ..."
+    }
+  ]
+}

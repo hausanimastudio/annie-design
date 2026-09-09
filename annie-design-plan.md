@@ -45,8 +45,17 @@ something.
 
 ## 5. Technical reference
 
-Nothing built yet. When the pipeline exists, record here: repo path, model and version
-used, prompt file, cost per image, run command. Date every entry.
+Verified 2026-09-09.
+
+- **Proposal generator** `generator/`: Python 3.12, requests, jinja2. Run
+  `python generator/run.py leads/<id>.json --pdf`. Lead schema in `generator/schema/`.
+- **Listing scrape**: plain GET of the Airbnb room page; the listing state is embedded as
+  JSON in `data-deferred-state-0`. Photos carry Airbnb's room labels. Nightly price is
+  loaded client-side and is recorded by hand.
+- **PDF**: headless Edge at `C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe`.
+- **Image stage**: stub. No model, no key. Contract in `generator/images.py`.
+- **Board**: `tools/board.py` (vendored from vinnycorp/dev-updates-action), theme in
+  `tools/board-theme.json`.
 
 ## 6. Backlog ideas (not tracked as tasks)
 
@@ -80,7 +89,7 @@ Format: `T{id} | owner | status | date opened | description (+ outcome inline af
 - `T1 | Annie | done | 2026-09-03 | Pick one pilot Airbnb in Bangkok, download its photos and profile, and list its competitors. From the 2026-09-03 call. → Done 2026-09-08: Big Blue House (Bang Kho Laem) plus four competitor listings in a Google Doc. Photos not yet downloaded; that moved to T2.`
 - `T2 | Annie | open | 2026-09-09 | [P] Complete the pilot data pack for Big Blue House. The checklist is in pilot/big-blue-house/README.md: all 19 listing photos saved locally, description and amenities copied, host profile, per-competitor price, rating and review count, and Annie's own notes on what is wrong with each photo. Blocks T3.`
 - `T3 | Vincent | open | 2026-09-03 | Build v0 of the before/after image pipeline on the pilot photos. Trial at least two models and a handful of prompts, keep a before/after sheet Annie can react to, iterate on her feedback until outputs are consistently on style. Needs T2 and T5.`
-- `T4 | Vincent | in_progress | 2026-09-03 | Draft the proposal template in the D4 structure and generate the first one for Big Blue House. Needs T3 output and a name (Q1) or a neutral placeholder.`
+- `T4 | Vincent | in_progress | 2026-09-03 | Draft the proposal template in the D4 structure and generate the first one for Big Blue House. Needs T3 output and a name (Q1) or a neutral placeholder. First draft generated 2026-09-09 at pilot/big-blue-house/proposal/ with the image stage stubbed and placeholder notes; stays in progress until Annie's notes (T2), her copy (T14) and real after-images (T3) are in.`
 - `T5 | Annie | open | 2026-09-09 | [P] Assemble a reference library of 10 to 20 images that define the target style, with one line each on why. Can be Annie's own Airbnb, Heritage rooms, or found images. Commit to pilot/reference-style/ once she confirms they may be in the repo. Answers Q7.`
 - `T6 | Vincent | open | 2026-09-03 | Research lead sources: Facebook host groups, host websites linking to Airbnb, Marketplace profiles with contact details. Deliver a list of sources and what each exposes, before any scraping is built. Feeds Q8.`
 - `T7 | Annie | open | 2026-09-03 | Set up a simple credibility page: who Annie is, the Heritage House & Garden listings as proof (Superhost, multiple listings), her own listing, a way to book the call. Blocked on the name (Q1) only for the domain; the content can start now.`
@@ -92,7 +101,9 @@ Format: `T{id} | owner | status | date opened | description (+ outcome inline af
 - `T13 | Annie | open | 2026-09-09 | Brand basics once the name exists: a palette, one display font, one text font, a wordmark. tools/board-theme.json carries a placeholder until then.`
 - `T14 | Annie | open | 2026-09-09 | Write three example sentences in the voice the outreach should have, and three things it must never sound like. Goes in the source of truth section 9. Needed before any outreach copy is drafted.`
 - `T15 | Annie | open | 2026-09-09 | [P] Send Vincent everything on the Big Blue House host: links to his Facebook posts in the Airbnb Thailand pages, any other social posts, discounts offered, and the rest of the pilot checklist. Annie said she will send it 2026-09-10. Feeds T16 and T4.`
-- `T16 | Vincent | in_progress | 2026-09-09 | Build the lead profile for the pilot host by hand, as the template the AI will repeat: contact profile first (name, where found, what they post, signals of struggling), then property info and photos. This is the first stage of the lead-gen scan and the input the proposal generator reads (D13). Started the evening of 2026-09-09.`
+- `T16 | Vincent | in_progress | 2026-09-09 | Build the lead profile for the pilot host by hand, as the template the AI will repeat: contact profile first (name, where found, what they post, signals of struggling), then property info and photos. This is the first stage of the lead-gen scan and the input the proposal generator reads (D13). Started the evening of 2026-09-09. Schema and the pilot's profile exist (generator/schema, leads/big-blue-house.json); contact channels, voice and post links wait on T15.`
+- `T17 | Vincent | open | 2026-09-09 | Wire the competitor block into the proposal: a small like-for-like table (price, rating, reviews, hero photo) once Annie records the numbers in T2. Depends on Q3 only for the revenue angle; the plain comparison needs no API.`
+- `T18 | Annie | open | 2026-09-09 | Review the first generated proposal (pilot/big-blue-house/proposal/proposal.pdf) and mark up what is wrong: the copy in generator/annie.json, the audit notes, the tiers. Her corrections replace the placeholders.`
 
 ### 7.3 Decisions log
 
@@ -108,6 +119,7 @@ Format: `D{id} | YYYY-MM-DD | decision + rationale`. Lead with the why. Reversal
 - `D8 | 2026-09-03 | Working channels are WhatsApp and Google Meet. Annie does not use Telegram or Discord.`
 - `D9 | 2026-09-09 | Repo is vinnycorp/annie-design, private, with the tracker board only and no daily digest. Pre-revenue and two people; a digest would be noise. Upgrading to the dev-updates workflow later is a matter of dropping in the workflow file, since the row grammar is the same.`
 - `D10 | 2026-09-09 | Other hosts' listing photos, lead lists and anything with personal data stay local and gitignored. They are copyrighted and PII; the repo holds the analysis, not the material. Annie's own reference images may be committed once she confirms.`
+- `D14 | 2026-09-09 | Generator stack is Python with requests and jinja2, leads as one JSON file each in a gitignored folder, proposal as one self-contained HTML printed to PDF with headless Edge. Same tools the Heritage documents use, nothing to install, and the lead file is the single input so personalisation has one home. Image stage stubbed until a model is chosen (Q5).`
 - `D11 | 2026-09-09 | Meetings produce Q rows, never edits to the source of truth. Same rule as the Heritage repo: a claim made on a call becomes a question for whoever can rule on it, and the canon only changes when they do.`
 - `D12 | 2026-09-09 | Finish the entire proposal generator for the Big Blue House host and actually reach out to him before looking at any other lead. One end-to-end proof of concept beats a pile of half-collected leads, and it settles what the pipeline needs. Annie had asked whether to move on because the host runs something hostel-like rather than the apartment or home she had in mind; the answer was to stay on course. WhatsApp 2026-09-09.`
 - `D13 | 2026-09-09 | The lead-gen scan starts from a contact profile, not from a listing. Build a small profile of the person (where they post, how often, discounts, review count) and then attach property info and photos. The first profile is built by hand so the AI can be shown how to repeat it. Rationale: Annie found this host through his repeated posts in Airbnb Thailand Facebook pages, which means outreach can go through Facebook and avoid Airbnb messaging, with its ban risk and no way to send a PDF. WhatsApp 2026-09-09.`

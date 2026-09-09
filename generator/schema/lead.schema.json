@@ -1,0 +1,220 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "annie-design/lead.schema.json",
+  "title": "Lead profile",
+  "description": "One prospective client. Built contact-first (D13): who the person is, where they were found, what signals they are struggling, then the properties and photos. Every proposal is generated from this file and nothing else, so anything that should personalise the proposal must live here. Files are kept in leads/ (gitignored, D10); generator/examples/ holds a redacted example.",
+  "type": "object",
+  "required": ["id", "status", "contact", "properties", "provenance"],
+  "properties": {
+    "id": { "type": "string", "description": "Slug, also the filename. e.g. big-blue-house" },
+    "status": {
+      "type": "string",
+      "enum": ["new", "profiled", "audited", "proposal_drafted", "contacted", "replied", "call_booked", "won", "lost"],
+      "description": "Pipeline stage. Flip in place; history goes in provenance."
+    },
+    "contact": {
+      "type": "object",
+      "required": ["display_name", "found_via"],
+      "properties": {
+        "display_name": { "type": "string", "description": "How the person presents themselves publicly (Airbnb host name, Facebook name)." },
+        "greeting_name": { "type": "string", "description": "What to call them in the message. Defaults to display_name." },
+        "role": { "type": "string", "enum": ["owner", "manager", "unknown"], "default": "unknown" },
+        "location": { "type": "string" },
+        "languages": { "type": "array", "items": { "type": "string" }, "description": "Languages observed in their posts, most used first. Decides the proposal language." },
+        "found_via": {
+          "type": "object",
+          "required": ["platform"],
+          "properties": {
+            "platform": { "type": "string", "description": "facebook_group, facebook_page, airbnb_search, referral, website ..." },
+            "name": { "type": "string", "description": "e.g. the Facebook group name" },
+            "url": { "type": "string" },
+            "date": { "type": "string", "format": "date" },
+            "by": { "type": "string", "description": "Who found them (Annie, scan)" }
+          }
+        },
+        "channels": {
+          "type": "array",
+          "description": "Every way to reach them outside Airbnb. Never commit real values; leads/ is gitignored.",
+          "items": {
+            "type": "object",
+            "required": ["type"],
+            "properties": {
+              "type": { "type": "string", "enum": ["facebook_profile", "facebook_page", "facebook_post", "email", "whatsapp", "line", "instagram", "website", "phone", "other"] },
+              "value": { "type": "string", "description": "URL, handle or address" },
+              "source": { "type": "string", "description": "Where this was seen" },
+              "verified": { "type": "boolean", "default": false },
+              "preferred": { "type": "boolean", "default": false }
+            }
+          }
+        },
+        "signals": {
+          "type": "array",
+          "description": "Evidence that they need help. These drive the audit's opening and the urgency in the proposal.",
+          "items": {
+            "type": "object",
+            "required": ["type", "evidence"],
+            "properties": {
+              "type": { "type": "string", "enum": ["cross_posting", "posting_frequency", "discounting", "no_reviews", "new_listing", "asking_for_bookings", "low_rating", "dated_photos", "phone_photos", "other"] },
+              "evidence": { "type": "string", "description": "One line, quotable: what was seen" },
+              "url": { "type": "string" },
+              "date": { "type": "string", "format": "date" }
+            }
+          }
+        },
+        "voice": {
+          "type": "object",
+          "description": "How they write, so the outreach can mirror it.",
+          "properties": {
+            "tone": { "type": "string", "description": "e.g. warm and chatty, terse, formal, lots of emoji" },
+            "sample_lines": { "type": "array", "items": { "type": "string" }, "description": "Two or three verbatim lines from their posts" }
+          }
+        },
+        "brand": {
+          "type": "object",
+          "description": "Level-two personalisation (D4): pull their own look into the document.",
+          "properties": {
+            "name": { "type": "string" },
+            "colors": { "type": "array", "items": { "type": "string" }, "description": "Hex values seen in their logo, page, or the property itself" },
+            "logo_url": { "type": "string" },
+            "fonts": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "notes": { "type": "string" }
+      }
+    },
+    "properties": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["url"],
+        "properties": {
+          "url": { "type": "string" },
+          "platform": { "type": "string", "default": "airbnb" },
+          "listing": {
+            "type": "object",
+            "description": "Output of generator/scrape_listing.py. Do not hand-edit; re-scrape.",
+            "properties": {
+              "scraped_at": { "type": "string" },
+              "listing_id": { "type": "string" },
+              "title": { "type": "string" },
+              "property_type": { "type": "string" },
+              "room_type": { "type": "string" },
+              "location": { "type": "string" },
+              "lat": { "type": "number" },
+              "lng": { "type": "number" },
+              "person_capacity": { "type": "integer" },
+              "bedrooms": { "type": ["integer", "null"] },
+              "beds": { "type": ["integer", "null"] },
+              "baths": { "type": ["number", "null"] },
+              "sleeping_arrangements": { "type": "array", "items": { "type": "string" } },
+              "description": { "type": "string" },
+              "amenities": { "type": "object", "additionalProperties": { "type": "array", "items": { "type": "string" } } },
+              "amenities_unavailable": { "type": "array", "items": { "type": "string" } },
+              "house_rules": { "type": "array", "items": { "type": "string" } },
+              "review_count": { "type": "integer" },
+              "rating": { "type": ["number", "null"] },
+              "is_new": { "type": "boolean" },
+              "host": {
+                "type": "object",
+                "properties": {
+                  "name": { "type": "string" },
+                  "is_superhost": { "type": "boolean" },
+                  "is_verified": { "type": "boolean" },
+                  "review_count": { "type": "integer" },
+                  "rating": { "type": ["number", "null"] },
+                  "months_hosting": { "type": ["integer", "null"] },
+                  "response_rate": { "type": ["string", "null"] },
+                  "response_time": { "type": ["string", "null"] },
+                  "profile_picture_url": { "type": "string" }
+                }
+              },
+              "photos": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "index": { "type": "integer" },
+                    "label": { "type": "string", "description": "Airbnb's room label, e.g. 'Bedroom 1 image 2'" },
+                    "room": { "type": "string", "description": "Normalised: living_room, kitchen, dining, bedroom_1, bathroom, exterior, other" },
+                    "url": { "type": "string" },
+                    "local_path": { "type": "string", "description": "Where the download landed (gitignored)" },
+                    "is_professional": { "type": "boolean" }
+                  }
+                }
+              },
+              "hero_photo_url": { "type": "string" }
+            }
+          },
+          "pricing": {
+            "type": "object",
+            "description": "Airbnb loads prices client-side; record by hand with the dates used.",
+            "properties": {
+              "currency": { "type": "string" },
+              "nightly": { "type": ["number", "null"] },
+              "nightly_discounted": { "type": ["number", "null"] },
+              "dates": { "type": "string", "description": "e.g. 2026-10-14 to 2026-10-17" },
+              "recorded_at": { "type": "string", "format": "date" }
+            }
+          },
+          "annie_notes": {
+            "type": "object",
+            "description": "Annie's one-liners per photo, keyed by the photo's index as a string. This is the judgement the audit is built from.",
+            "additionalProperties": { "type": "string" }
+          },
+          "competitors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["url"],
+              "properties": {
+                "url": { "type": "string" },
+                "title": { "type": "string" },
+                "why": { "type": "string", "description": "One line: why this competes" },
+                "does_better": { "type": "string", "description": "Annie's one line" },
+                "pricing": { "$ref": "#/properties/properties/items/properties/pricing" },
+                "rating": { "type": ["number", "null"] },
+                "review_count": { "type": ["integer", "null"] },
+                "hero_photo_url": { "type": "string" },
+                "listing": { "type": "object", "description": "Optional full scrape" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "design_brief": {
+      "type": "object",
+      "description": "What Annie would do with this property. Drives the image stage and the solution section.",
+      "properties": {
+        "direction": { "type": "string", "description": "One sentence: the look to move toward" },
+        "keep": { "type": "array", "items": { "type": "string" }, "description": "What already works and must survive the redesign" },
+        "priorities": { "type": "array", "items": { "type": "string" }, "description": "Rooms or problems in the order they should be fixed" },
+        "reference_images": { "type": "array", "items": { "type": "string" }, "description": "Paths under pilot/reference-style/" },
+        "budget_signal": { "type": "string", "description": "What their pricing suggests they can spend" }
+      }
+    },
+    "outreach": {
+      "type": "object",
+      "properties": {
+        "language": { "type": "string", "default": "en" },
+        "channel": { "type": "string", "description": "Which channels[] entry to use" },
+        "hooks": { "type": "array", "items": { "type": "string" }, "description": "Specific things to mention that prove this was written for them" },
+        "cta_url": { "type": "string", "description": "Booking link for the call" }
+      }
+    },
+    "provenance": {
+      "type": "array",
+      "description": "Append-only log of what was done to this profile and when.",
+      "items": {
+        "type": "object",
+        "required": ["date", "by", "what"],
+        "properties": {
+          "date": { "type": "string" },
+          "by": { "type": "string" },
+          "what": { "type": "string" }
+        }
+      }
+    }
+  }
+}
