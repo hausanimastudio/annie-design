@@ -4,6 +4,15 @@ Chosen by Annie on 2026-09-08 (T1). Source doc: her Google Doc "Airbnb customer 
 test". Facts below were read from the live listing on 2026-09-09 by Vincent's session; they
 change, so re-verify before using them in a proposal.
 
+## How Annie found the host
+
+Not through Airbnb. The host posts repeatedly in the Airbnb Thailand Facebook pages and in
+other Thai host pages, offers a lot of discounts, and has no reviews on this listing: the
+signals of someone new and struggling. That is the pattern the lead-gen scan should look
+for (D13), and it means outreach can go through Facebook rather than Airbnb messaging.
+Links to his posts arrive with T15. Annie's note that he runs something hostel-like
+conflicts with the listing page; see Q9.
+
 ## The listing (verified 2026-09-09)
 
 - URL: https://www.airbnb.com/rooms/1763547168618967488
