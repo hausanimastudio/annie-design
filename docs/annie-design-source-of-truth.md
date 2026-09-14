@@ -86,15 +86,16 @@ Nothing here is priced. Q2, Q10 and T9 own the answer.
   **To avoid.** Trial-first paywalls, surveys on first open, forced ads, watermarks that
   feel punitive, mobile-only upload paths.
 - **Bar.** None of the benchmarked apps felt high-end or tasteful. That is the target look.
-- **Platform.** Web app first (D16). Mobile later if ever.
+- **Platform.** Web app first (D16), Next.js on Vercel with Neon Postgres and OpenRouter for images (D22). Thai and English from day one (D24). Two free generations without sign-up, then email (D23). Mobile later if ever.
+- **Catalogue sourcing.** Scraped from vendor sites; every product links back to the vendor's page (D25). One vendor in the MVP.
+- **Brief.** `product-brief.md` holds the journey, the MVP scope and the taste bar.
 
 ## 5. The proposal engine (kept)
 
 `generator/` turns a lead file into an audit and a proposal document, with the image stage
 stubbed. It is the working prototype of the audit logic and the render pipeline, and the
-lead schema is how a host is profiled (D13). Its role after the pivot is Q11: either it
-stays the outreach tool for the test market, or the app replaces it as the thing hosts are
-pitched.
+lead schema is how a host is profiled (D13). After the pivot its role is settled (D21): once the MVP exists, the
+proposal to the pilot host is built from the app's real output and sent to gauge interest.
 
 ## 6. People
 

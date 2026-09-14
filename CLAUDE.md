@@ -19,6 +19,8 @@ until Q1 is answered.
 - **Plan + trackers: `annie-design-plan.md`** (repo root) - phases, workstreams, the
   timeline, and the Section 7 trackers (open questions, action items, decisions log) that
   drive `board.html`.
+- **Product brief: `docs/product-brief.md`** - what the app is, the journey, the MVP scope,
+  what high-end means here. Annie edits it too.
 - **Research: `docs/app-benchmark-2026-09-12.md`** - Annie's benchmark of four existing
   AI interior apps; what to copy and what to beat.
 - **Meetings: `meetings/`** - one folder per meeting or ingested chat thread, raw export untouched (chats gitignored, D20), cleaned
