@@ -115,8 +115,10 @@ proposal to the pilot host is built from the app's real output and sent to gauge
 - App hosting: Vercel under Vincent's account, scope vinnycorp, with Neon and OpenRouter
   likewise under Vincent for now (Q15). App placeholder name: Annie Design (Q17).
 - Generator stack: Python, requests, jinja2, headless Edge for PDF (D14).
-- No website, domain, email sender, CRM, app hosting or social accounts exist yet
-  **(unverified: Annie may have personal accounts she intends to use; T7)**.
+- App hosting: Vercel project vinnycorp/annie-design, deployed 2026-09-14 at
+  annie-design-vinnycorp.vercel.app (deployment protection on, Q18). No custom domain,
+  email sender, CRM or social accounts yet **(unverified: Annie may have personal accounts
+  she intends to use; T7)**.
 
 ## 8. Links
 

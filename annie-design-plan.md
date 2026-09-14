@@ -67,7 +67,15 @@ Verified 2026-09-09.
   JSON in `data-deferred-state-0`. Photos carry Airbnb's room labels. Nightly price is
   loaded client-side and is recorded by hand.
 - **PDF**: headless Edge at `C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe`.
-- **Image stage**: stub. No model, no key. Contract in `generator/images.py`.
+- **Image stage (generator)**: stub. Contract in `generator/images.py`.
+- **Web app** `app/`: Next.js 16 (App Router, Turbopack), Tailwind 4, TypeScript. Run
+  `npm run dev --prefix app`. Strings in `app/src/messages/`, styles in
+  `app/src/lib/styles.ts`, image call in `app/src/lib/openrouter.ts` (model from
+  `IMAGE_MODEL`, default Seedream 5.0 Pro), Neon client in `app/src/lib/db.ts`, schema in
+  `app/db/schema.sql`. Vercel project `vinnycorp/annie-design`, root directory `app/` when
+  deployed from that folder with the CLI; production aliases
+  annie-design-vinnycorp.vercel.app and annie-design-beta.vercel.app. Deployment
+  protection on (Q18). Verified 2026-09-14.
 - **Board**: `tools/board.py` (vendored from vinnycorp/dev-updates-action), theme in
   `tools/board-theme.json`.
 
@@ -105,6 +113,7 @@ Format: `Q{id} | addressee | status | date opened | question (+ answer inline af
 - `Q15 | Annie | answered | 2026-09-14 | Who owns the accounts: Vercel, Neon, OpenRouter, the domain, and later payments? The brief recommends Annie's own accounts with Vincent as a team member, so the business is hers from day one. Needs her to create them; Vincent can walk her through it alongside T24. → Answered 2026-09-14: Vincent owns the Vercel account for now, scope vinnycorp as usual; Neon and OpenRouter likewise under Vincent until Annie sets up her own. Revisit when the business has a name and a bank account.`
 - `Q16 | Annie | answered | 2026-09-14 | Which vendor goes first for the catalogue (T22)? Recommendation in the brief: the one with the most products in the budget range and the cleanest website to ingest. Annie's shortlist (T23) decides. → Answered 2026-09-14: go with the brief's rule applied to Annie's shortlist, the vendor with the most budget-range products and the cleanest site to ingest. Vincent picks once T23 lands.`
 - `Q17 | Annie | answered | 2026-09-14 | What is the app called, and on what domain? Separate from Q1 (the business name) only if Annie wants them to differ. The app can be built nameless but cannot be shown to the pilot host without one. → Answered 2026-09-14: no name or domain yet, still deciding. Use the placeholder Annie Design in the app until then; a real name is still needed before the pilot host sees it.`
+- `Q18 | Vincent | open | 2026-09-14 | Turn off Vercel deployment protection on annie-design so Annie and, later, the pilot host can open the preview without a Vercel login? It is on by default and the session did not change it. Vercel dashboard, project Settings, Deployment Protection, or keep it on and add Annie to the vinnycorp team.`
 
 ### 7.2 Action items
 
@@ -136,9 +145,11 @@ Format: `T{id} | owner | status | date opened | description (+ outcome inline af
 - `T24 | Vincent | open | 2026-09-14 | Answer Q12 and, if yes, get Annie set up with Codex on the repo: access, the CLAUDE.md contract as her starting point, and how to run the generator and the board. Annie asked to be mentored through building.`
 - `T25 | Vincent | done | 2026-09-14 | Update the source of truth, plan and trackers on GitHub with the pivot, as Annie asked on 2026-09-12 so she can follow her own progress. → Done 2026-09-14: this ingestion. Source of truth rewritten around the product; plan phases and workstreams revised; D16 to D20, Q10 to Q14, T19 to T25 filed.`
 - `T26 | Annie | open | 2026-09-14 | Review docs/product-brief.md and edit it directly: sections 2, 4 and 6 are hers to correct, especially what high-end and tasteful means. Sign off on section 5 as the MVP scope, or say what to cut. Closes T21 from her side.`
-- `T27 | Vincent | open | 2026-09-14 | Scaffold the web app: Next.js on Vercel, Neon Postgres, OpenRouter for image generation (D22), Thai and English string files from the start (D24). Deploy an empty app to a preview URL before any feature. Q15 answered: create under Vincent's Vercel, scope vinnycorp, with the placeholder name Annie Design (Q17).`
+- `T27 | Vincent | done | 2026-09-14 | Scaffold the web app: Next.js on Vercel, Neon Postgres, OpenRouter for image generation (D22), Thai and English string files from the start (D24). Deploy an empty app to a preview URL before any feature. Q15 answered: create under Vincent's Vercel, scope vinnycorp, with the placeholder name Annie Design (Q17). → Done 2026-09-14: app/ scaffolded (Next.js 16, Tailwind, TypeScript), en.json and th.json strings with a cookie locale switch, placeholder style set, OpenRouter image route mirroring the trial payload with the model as an env var, Neon client and draft schema, health endpoint. Builds and lints clean. Vercel project vinnycorp/annie-design created and deployed; aliases annie-design-vinnycorp.vercel.app and annie-design-beta.vercel.app. Deployment protection is on, so only Vercel team members can open it until Vincent turns it off (Q18). No secrets set yet (T30).`
 - `T28 | Annie | open | 2026-09-14 | Translate the app's UI strings into Thai as they are written, and review the English for tone. Starts once T27 has a strings file; ongoing through the MVP.`
 - `T29 | Vincent | open | 2026-09-14 | Wire the free tier: two generations per visitor without an account, then an email to continue (D23), rate-limited by IP, generation cost logged per image so the admin view shows spend. Part of the MVP build after T27.`
+- `T30 | Vincent | open | 2026-09-14 | [P] Set the app's secrets on Vercel: OPENROUTER_API_KEY (and IMAGE_MODEL for the fan-out, DATABASE_URL once Neon exists) with vercel env add under scope vinnycorp, then redeploy and confirm /api/health shows images true. Until then /try returns the not-wired message.`
+- `T31 | Vincent | open | 2026-09-14 | Create the Neon database for the app, apply app/db/schema.sql, set DATABASE_URL on Vercel. Needed by T29 (free tier and generation log). Under Vincent's Neon account for now (Q15).`
 
 ### 7.3 Decisions log
 

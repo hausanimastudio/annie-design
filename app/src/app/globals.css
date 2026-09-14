@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+/* Placeholder palette from tools/board-theme.json until the brand exists (T13). */
+:root {
+  --paper: #f7f3ec;
+  --panel: #ffffff;
+  --ink: #1f1d1a;
+  --body: #3c3934;
+  --muted: #8b8378;
+  --line: #dcd4c6;
+  --accent: #b5612f;
+  --surface: #1f2f4a;
+  --pale: #efe6d4;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-body: var(--body);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-surface: var(--surface);
+  --color-pale: var(--pale);
+  --font-display: var(--font-display), Georgia, serif;
+  --font-sans: var(--font-sans), var(--font-thai), system-ui, sans-serif;
+}
+
+html { background: var(--paper); }
+body { font-family: var(--font-sans), var(--font-thai), system-ui, sans-serif; }
+html[lang="th"] body { font-family: var(--font-thai), var(--font-sans), system-ui, sans-serif; }
+html[lang="th"] .font-display { font-family: var(--font-thai), var(--font-display), serif; font-weight: 600; }

@@ -1,0 +1,35 @@
+{
+  "brand": "Annie Design",
+  "nav": {
+    "try": "Try it",
+    "language": "ภาษาไทย"
+  },
+  "home": {
+    "eyebrow": "For rooms in Thailand",
+    "headline": "Your room, a few better choices, and where to buy them.",
+    "lead": "Upload a photo of a room. Pick a style. Get the same room back, styled with things you can actually buy here, with a short list of what changed.",
+    "cta": "Try it with your photo",
+    "beforeLabel": "Before",
+    "afterLabel": "After",
+    "placeholder": "A real before and after goes here once the first style is ready.",
+    "principle": "Not a renovation. Four things and a better photo."
+  },
+  "try": {
+    "title": "Try it",
+    "uploadLabel": "Photo of the room",
+    "uploadHint": "One room, daylight if you can, JPEG or PNG up to 10 MB.",
+    "styleLabel": "Style",
+    "generate": "Restyle this room",
+    "generating": "Working on it. This takes up to a minute.",
+    "freeLeft": "{n} free tries left",
+    "resultTitle": "Here is your room",
+    "productsTitle": "What changed",
+    "productsSoon": "Product labels arrive once the catalogue is connected.",
+    "errorGeneric": "That did not work. Try another photo.",
+    "notWired": "Image generation is not connected on this deployment yet."
+  },
+  "footer": {
+    "consult": "Want a plan for the whole place?",
+    "consultLink": "Talk to Annie"
+  }
+}

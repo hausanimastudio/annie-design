@@ -1,0 +1,36 @@
+{
+  "_note": "Draft Thai written 2026-09-14 by Vincent's session for structure only. Annie reviews and rewrites every string (T28). Keys must match en.json exactly.",
+  "brand": "Annie Design",
+  "nav": {
+    "try": "ลองเลย",
+    "language": "English"
+  },
+  "home": {
+    "eyebrow": "สำหรับห้องในประเทศไทย",
+    "headline": "ห้องของคุณ เปลี่ยนไม่กี่อย่าง และรู้ว่าซื้อได้ที่ไหน",
+    "lead": "อัปโหลดรูปห้อง เลือกสไตล์ แล้วรับห้องเดิมกลับมาในลุคใหม่ ด้วยของที่หาซื้อได้จริงในไทย พร้อมรายการสั้น ๆ ว่าเปลี่ยนอะไรบ้าง",
+    "cta": "ลองกับรูปของคุณ",
+    "beforeLabel": "ก่อน",
+    "afterLabel": "หลัง",
+    "placeholder": "ภาพก่อนและหลังของจริงจะอยู่ตรงนี้เมื่อสไตล์แรกพร้อม",
+    "principle": "ไม่ต้องรีโนเวท แค่สี่อย่างกับรูปที่ดีกว่าเดิม"
+  },
+  "try": {
+    "title": "ลองเลย",
+    "uploadLabel": "รูปถ่ายห้อง",
+    "uploadHint": "ห้องเดียว แสงธรรมชาติถ้าเป็นไปได้ ไฟล์ JPEG หรือ PNG ไม่เกิน 10 MB",
+    "styleLabel": "สไตล์",
+    "generate": "จัดห้องใหม่",
+    "generating": "กำลังทำอยู่ ใช้เวลาไม่เกินหนึ่งนาที",
+    "freeLeft": "ลองฟรีได้อีก {n} ครั้ง",
+    "resultTitle": "ห้องของคุณ",
+    "productsTitle": "สิ่งที่เปลี่ยน",
+    "productsSoon": "ป้ายสินค้าจะแสดงเมื่อเชื่อมต่อแคตตาล็อกแล้ว",
+    "errorGeneric": "ยังไม่สำเร็จ ลองรูปอื่นดู",
+    "notWired": "ระบบสร้างภาพยังไม่ได้เชื่อมต่อในเวอร์ชันนี้"
+  },
+  "footer": {
+    "consult": "อยากได้แผนสำหรับทั้งบ้าน?",
+    "consultLink": "คุยกับแอนนี่"
+  }
+}

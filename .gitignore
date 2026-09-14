@@ -27,3 +27,7 @@ Thumbs.db
 
 # Raw chat exports contain personal conversation; the minutes are the record (D20).
 meetings/**/chat-raw*
+app/.next/
+app/out/
+app/.vercel/
+app/next-env.d.ts
