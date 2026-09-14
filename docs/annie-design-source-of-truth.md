@@ -110,8 +110,10 @@ proposal to the pilot host is built from the app's real output and sent to gauge
   collaborator (T11).
 - Coding agents: Claude Code and Codex. Annie will connect Codex to the repo with
   Vincent's guidance (Q12 answered yes, T24).
-- Image models: one trial on 2026-09-09 compared a built-in chat image tool with Seedream
-  5.0 Pro via OpenRouter (D15); no model chosen (Q5).
+- Image models: Seedream 5.0 Pro and OpenAI image 2.5 are the two candidates (D26); the
+  first trial on 2026-09-09 preferred Seedream for fidelity (D15). No model chosen (Q5).
+- App hosting: Vercel under Vincent's account, scope vinnycorp, with Neon and OpenRouter
+  likewise under Vincent for now (Q15). App placeholder name: Annie Design (Q17).
 - Generator stack: Python, requests, jinja2, headless Edge for PDF (D14).
 - No website, domain, email sender, CRM, app hosting or social accounts exist yet
   **(unverified: Annie may have personal accounts she intends to use; T7)**.
