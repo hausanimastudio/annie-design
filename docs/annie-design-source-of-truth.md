@@ -18,8 +18,8 @@ Airbnb hosts with an automated audit-and-proposal engine (D1 to D7). The first i
 showed that a few small changes read as a big improvement, and Vincent's concern that
 pictures alone would not feel worth paying for led to grounding every image in real local
 products, which turned the proposal engine into a product anyone can use. The pilot host
-and other Airbnb hosts remain the test market. Whether the proposal engine keeps its
-original outreach role is Q11.
+and other Airbnb hosts remain the test market, and the MVP comes before the proposal to
+the pilot host (D21).
 
 **Why it can win.** Apps of this kind exist and none are localised (D17). Thai language and
 Thai products in baht are the edge, and a benchmark of four apps (see
@@ -108,8 +108,8 @@ proposal to the pilot host is built from the app's real output and sent to gauge
 
 - Repo: github.com/vinnycorp/annie-design, private, board-only tracking (D9). Annie is a
   collaborator (T11).
-- Coding agents: Claude Code and Codex. Annie asked on 2026-09-14 whether to connect Codex
-  to GitHub herself (Q12).
+- Coding agents: Claude Code and Codex. Annie will connect Codex to the repo with
+  Vincent's guidance (Q12 answered yes, T24).
 - Image models: one trial on 2026-09-09 compared a built-in chat image tool with Seedream
   5.0 Pro via OpenRouter (D15); no model chosen (Q5).
 - Generator stack: Python, requests, jinja2, headless Edge for PDF (D14).
