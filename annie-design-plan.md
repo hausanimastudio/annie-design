@@ -7,24 +7,32 @@ feeds `board.html`.
 ## 1. Where we are
 
 Started 2026-09-03 on a Google Meet between Annie and Vincent
-([minutes](meetings/2026-09-03-google-meet-annie-vincent/minutes.md)). Outcome: go ahead,
-start small, build the whole workflow around one pilot property before touching a second.
-Annie picked the pilot on 2026-09-08 (Big Blue House, Bangkok). Repo set up 2026-09-09.
+([minutes](meetings/2026-09-03-google-meet-annie-vincent/minutes.md)) as a consulting offer
+with an automated proposal engine. Annie picked the pilot on 2026-09-08 (Big Blue House,
+Bangkok); repo and generator v0 on 2026-09-09. On 2026-09-10 the business pivoted to a
+localised virtual interior-design web app with consulting as tier two (D16,
+[minutes](meetings/2026-09-10-whatsapp-app-pivot/minutes.md)). Annie benchmarked four
+existing apps by 2026-09-12 (`docs/app-benchmark-2026-09-12.md`). Next: product brief and
+MVP scope (T20, T21), vendor shortlist (T23), style set (Q13).
 
 ## 2. Phases
 
-**Phase 0 - the pilot (now to end of October 2026).** One property, end to end: data pack,
-audit, before/after images that Annie is happy with, a proposal document, a dry-run pitch.
-Exit: Annie looks at the generated proposal for Big Blue House and says she would send it.
+Revised 2026-09-14 for the pivot (D16). The pre-pivot phases are in the git history.
 
-**Phase 1 - first ten happy customers (November 2026 to February 2027).** Annie is in
-Thailand from 2026-11-01 for November and December, next to Vincent, which is the window to
-iterate in person. Lead gen on, low entry price, learn what hosts actually pay for. Exit:
-ten paying clients, or a clear reason there will not be.
+**Phase 0 - define the product (September 2026).** Product brief from Annie's benchmark,
+MVP scope, the style set with reference images, a vendor shortlist, one vendor's
+catalogue ingested as a proof, and a settled image model. Exit: a one-page MVP spec both
+agree on, and one restyled Big Blue House room built from real catalogue products.
 
-**Phase 2 - upmarket and recurring (2027).** Higher-end hosts, the marketing upsell,
-possibly sourcing partnerships. Not planned in detail; do not plan it until Phase 1 says
-something.
+**Phase 1 - MVP in the test market (October 2026 to February 2027).** Build the web app,
+put it in front of the pilot host and other Bangkok hosts, learn what they use and what
+they would pay for. Annie is in Thailand from 2026-11-01 for November and December, next
+to Vincent, which is the window to build and test in person. Exit: ten hosts who used it
+and told us something, or a clear reason there will not be.
+
+**Phase 2 - monetise and widen (2027).** Choose the revenue model from what Phase 1 showed
+(Q10), open to the wider Thai market, vendor partnerships. Not planned in detail until
+Phase 1 says something.
 
 ## 3. Workstreams
 
@@ -36,10 +44,16 @@ something.
 | D | Lead generation | Vincent | Sources found, contactable hosts collected outside Airbnb, outreach channel chosen (T6, Q8) |
 | E | Credibility | Annie | A page that proves she can do this, using the Heritage listings and her own (T7) |
 | F | Knowledge base and tracking | Vincent | This repo stays true; board regenerated on every change (T8) |
+| G | Product: the web app | Vincent, Annie | Brief, MVP scope, then a working web app hosts can use (T20, T21) |
+| H | Vendor catalogue | Annie, Vincent | Vendor shortlist, one catalogue ingested, products labelled in outputs (T22, T23) |
+| I | Style set | Annie | Five or six styles with reference images the model can be judged against (T5, Q13) |
+
+Workstreams C and D (proposal engine, lead generation) continue only as far as Q11 says.
 
 ## 4. Timeline anchors
 
-- 2026-09-03 kickoff call. 2026-09-08 pilot chosen. 2026-09-09 repo.
+- 2026-09-03 kickoff call. 2026-09-08 pilot chosen. 2026-09-09 repo and generator v0.
+- 2026-09-10 pivot to the app (D16). 2026-09-12 Annie's benchmark delivered.
 - 2026-11-01 Annie arrives in Thailand; November and December in Chiang Mai with Vincent.
 - January and February 2027 Annie in Central America. Back in Belgium by April 2027.
 
@@ -59,6 +73,8 @@ Verified 2026-09-09.
 
 ## 6. Backlog ideas (not tracked as tasks)
 
+- Public before/after gallery in the app, as Remodel AI has; a distribution channel in itself.
+- B2B: vendors paying to be listed once the app has users (Vincent, 2026-09-10).
 - Competitor revenue projection inside the audit, to create urgency (Q3 first).
 - On-brand proposals: scrape the host's colours, logo, fonts into the document.
 - Vetted furniture sourcing (Alibaba or local) as a later add-on.
@@ -81,6 +97,11 @@ Format: `Q{id} | addressee | status | date opened | question (+ answer inline af
 - `Q9 | Annie | open | 2026-09-09 | Is Big Blue House a hostel or a whole house? Annie described the host as doing a hostel, which was not what she had in mind; the Airbnb listing read on 2026-09-09 says entire two-storey home, two bedrooms, four guests. Either the host runs other hostel-style listings or the description is off. Check the host's other listings when T15 lands.`
 - `Q7 | Annie | open | 2026-09-09 | What does good look like, concretely? The pipeline needs 10 to 20 reference images of the target style (Indochine vintage / modernism, or whatever Annie defines) before any model can be judged. T5 collects them.`
 - `Q8 | Vincent | open | 2026-09-03 | Which outreach channel is safe to automate? Facebook DMs via API, email, and WhatsApp were named. Facebook automation carries account risk; needs checking before building on it.`
+- `Q10 | Annie, Vincent | open | 2026-09-10 | Which revenue model does the app lead with? Candidates: usage fees with a limited free tier (each image costs cents), vendor affiliate commissions (feasibility unknown), ads at volume, vendors paying to be listed once there is distribution. Annie likes ad-supported free use after seeing DecorAI. Decide from Phase 1 evidence, not before. meetings/2026-09-10-whatsapp-app-pivot.`
+- `Q11 | Vincent | open | 2026-09-14 | After the pivot, does the proposal generator and the D12 outreach to the pilot host continue as planned, or does the pilot host become the first app tester instead? Vincent said on 2026-09-10 that hosts remain the test market and that the app itself is the pitch. T4, T16, T17 and T18 wait on this.`
+- `Q12 | Vincent | open | 2026-09-14 | Should Annie connect Codex to GitHub? She asked on 2026-09-14 at 21:59 and it was unanswered at export. If yes, T24 sets her up.`
+- `Q13 | Annie | open | 2026-09-10 | Which five or six styles does the app ship with? Annie said five or six designs without naming them. Each needs a name, a one-line definition and reference images (T5). Indochine vintage and modernism are the two she has used for her own place.`
+- `Q14 | Vincent | open | 2026-09-14 | Is ingesting vendor catalogues (Mr. DIY, BoConcept, Index Living Mall, Podium) permitted and feasible? Check each site's terms and whether product data is reachable before T22 builds on it.`
 
 ### 7.2 Action items
 
@@ -90,7 +111,7 @@ Format: `T{id} | owner | status | date opened | description (+ outcome inline af
 - `T2 | Annie | open | 2026-09-09 | [P] Complete the pilot data pack for Big Blue House. The checklist is in pilot/big-blue-house/README.md: all 19 listing photos saved locally, description and amenities copied, host profile, per-competitor price, rating and review count, and Annie's own notes on what is wrong with each photo. Blocks T3.`
 - `T3 | Vincent | in_progress | 2026-09-03 | Build v0 of the before/after image pipeline on the pilot photos. Trial at least two models and a handful of prompts, keep a before/after sheet Annie can react to, iterate on her feedback until outputs are consistently on style. Needs T2 and T5. On 2026-09-09, compared one built-in image-tool sample with Seedream 5.0 Pro using the same original living-room JPEG and exact prompt. Seedream returned in 93 seconds at reported USD 0.045; local comparison and provenance are in pipeline/output/big-blue-house/chat-trial/. Preliminary visual preference: Seedream for source fidelity, built-in for polished lighting. Q5 remains open pending Annie and more trials.`
 - `T4 | Vincent | in_progress | 2026-09-03 | Draft the proposal template in the D4 structure and generate the first one for Big Blue House. Needs T3 output and a name (Q1) or a neutral placeholder. First draft generated 2026-09-09 at pilot/big-blue-house/proposal/ with the image stage stubbed and placeholder notes; stays in progress until Annie's notes (T2), her copy (T14) and real after-images (T3) are in.`
-- `T5 | Annie | open | 2026-09-09 | [P] Assemble a reference library of 10 to 20 images that define the target style, with one line each on why. Can be Annie's own Airbnb, Heritage rooms, or found images. Commit to pilot/reference-style/ once she confirms they may be in the repo. Answers Q7.`
+- `T5 | Annie | open | 2026-09-09 | [P] Assemble a reference library of 10 to 20 images that define the target style, with one line each on why. Can be Annie's own Airbnb, Heritage rooms, or found images. Commit to pilot/reference-style/ once she confirms they may be in the repo. Answers Q7. Scope widened 2026-09-14: this is now the app's style set (Q13), so group the images by style, five or six styles, each with a name and a one-line definition.`
 - `T6 | Vincent | open | 2026-09-03 | Research lead sources: Facebook host groups, host websites linking to Airbnb, Marketplace profiles with contact details. Deliver a list of sources and what each exposes, before any scraping is built. Feeds Q8.`
 - `T7 | Annie | open | 2026-09-03 | Set up a simple credibility page: who Annie is, the Heritage House & Garden listings as proof (Superhost, multiple listings), her own listing, a way to book the call. Blocked on the name (Q1) only for the domain; the content can start now.`
 - `T8 | Vincent | done | 2026-09-09 | Set up the repo: agent contract, source of truth, plan with trackers, meetings folder with the cleaner, first meeting processed, board vendored and rendered, pilot folder scaffolded. → Done 2026-09-09, vinnycorp/annie-design private. Digest workflow deliberately not added (D9).`
@@ -103,7 +124,14 @@ Format: `T{id} | owner | status | date opened | description (+ outcome inline af
 - `T15 | Annie | open | 2026-09-09 | [P] Send Vincent everything on the Big Blue House host: links to his Facebook posts in the Airbnb Thailand pages, any other social posts, discounts offered, and the rest of the pilot checklist. Annie said she will send it 2026-09-10. Feeds T16 and T4.`
 - `T16 | Vincent | in_progress | 2026-09-09 | Build the lead profile for the pilot host by hand, as the template the AI will repeat: contact profile first (name, where found, what they post, signals of struggling), then property info and photos. This is the first stage of the lead-gen scan and the input the proposal generator reads (D13). Started the evening of 2026-09-09. Schema and the pilot's profile exist (generator/schema, leads/big-blue-house.json); contact channels, voice and post links wait on T15.`
 - `T17 | Vincent | open | 2026-09-09 | Wire the competitor block into the proposal: a small like-for-like table (price, rating, reviews, hero photo) once Annie records the numbers in T2. Depends on Q3 only for the revenue angle; the plain comparison needs no API.`
-- `T18 | Annie | open | 2026-09-09 | Review the first generated proposal (pilot/big-blue-house/proposal/proposal.pdf) and mark up what is wrong: the copy in generator/annie.json, the audit notes, the tiers. Her corrections replace the placeholders.`
+- `T18 | Annie | open | 2026-09-09 | Review the first generated proposal (pilot/big-blue-house/proposal/proposal.pdf) and mark up what is wrong: the copy in generator/annie.json, the audit notes, the tiers. Her corrections replace the placeholders. Paused 2026-09-14 pending Q11.`
+- `T19 | Annie | done | 2026-09-10 | Benchmark existing AI interior-design apps as a real user: onboarding, pricing, free tier, experience, interface, what to copy, what they get wrong, with screenshots. Assigned by Vincent 2026-09-10. → Done 2026-09-12: Remodel AI, Remodeled AI, RoomGPT and DecorAI tested with the Big Blue House dining photo; comparison doc and screenshot folder delivered; summarised in docs/app-benchmark-2026-09-12.md. Headline: only one app has sourcing and it is not localised; three of four lose the original room.`
+- `T20 | Vincent | in_progress | 2026-09-12 | [P] Turn Annie's benchmark into a product brief for the web app: what to copy, what to beat, what high-end and tasteful means here, the user journey from upload to shopping list. Vincent said he would work on it the weekend of 2026-09-12. Feeds T21.`
+- `T21 | Vincent | open | 2026-09-14 | [P] Write the MVP scope on one page: upload, style choice, generation, product labelling, save and share, free-tier limit, nothing else. Both sign off before any code. Needs T20 and Q13.`
+- `T22 | Vincent | open | 2026-09-14 | Prototype the vendor catalogue pipeline on one vendor: ingest its products into a database, tag them by style and room, and generate one Big Blue House room using only those products, labelled with product and source. Needs T23 and Q14.`
+- `T23 | Annie | open | 2026-09-14 | [P] Shortlist the vendors for the catalogue: name, website or catalogue URL, price range, which styles they serve, why they are on the list. Start with the four she named (Mr. DIY, BoConcept, Index Living Mall, Podium) and add the ones she actually buys from.`
+- `T24 | Vincent | open | 2026-09-14 | Answer Q12 and, if yes, get Annie set up with Codex on the repo: access, the CLAUDE.md contract as her starting point, and how to run the generator and the board. Annie asked to be mentored through building.`
+- `T25 | Vincent | done | 2026-09-14 | Update the source of truth, plan and trackers on GitHub with the pivot, as Annie asked on 2026-09-12 so she can follow her own progress. → Done 2026-09-14: this ingestion. Source of truth rewritten around the product; plan phases and workstreams revised; D16 to D20, Q10 to Q14, T19 to T25 filed.`
 
 ### 7.3 Decisions log
 
@@ -123,4 +151,9 @@ Format: `D{id} | YYYY-MM-DD | decision + rationale`. Lead with the why. Reversal
 - `D11 | 2026-09-09 | Meetings produce Q rows, never edits to the source of truth. Same rule as the Heritage repo: a claim made on a call becomes a question for whoever can rule on it, and the canon only changes when they do.`
 - `D12 | 2026-09-09 | Finish the entire proposal generator for the Big Blue House host and actually reach out to him before looking at any other lead. One end-to-end proof of concept beats a pile of half-collected leads, and it settles what the pipeline needs. Annie had asked whether to move on because the host runs something hostel-like rather than the apartment or home she had in mind; the answer was to stay on course. WhatsApp 2026-09-09.`
 - `D13 | 2026-09-09 | The lead-gen scan starts from a contact profile, not from a listing. Build a small profile of the person (where they post, how often, discounts, review count) and then attach property info and photos. The first profile is built by hand so the AI can be shown how to repeat it. Rationale: Annie found this host through his repeated posts in Airbnb Thailand Facebook pages, which means outreach can go through Facebook and avoid Airbnb messaging, with its ban risk and no way to send a PDF. WhatsApp 2026-09-09.`
+- `D16 | 2026-09-10 | Build a localised virtual interior-design web app, with Annie's consulting as the second-tier service and Airbnb hosts as the test market. Rationale: the first image tests showed small changes read as big improvements, but images alone risk not feeling worth paying for or reading as generic AI output; grounding every output in real local products makes it actionable, and a product scales where consulting hours do not. Web app first. Replaces the consulting-first shape of D1, keeps D2 to D7 for the test market. meetings/2026-09-10-whatsapp-app-pivot.`
+- `D17 | 2026-09-10 | Localisation is the edge: Thai language and Thai vendors in baht. Such apps exist but none are localised, and the one with product sourcing points at North American and European vendors. This widens the market from Airbnb hosts to anyone in Thailand with a room, at the cost of more competition.`
+- `D18 | 2026-09-10 | Products come from a catalogue pipeline, not from the model's imagination: define the vendors, ingest their sites or catalogues into a product database on a schedule, generate from that database, and label each output with the product and where to buy it. No prices shown at first, in case they scare people off. This is what makes an image a plan.`
+- `D19 | 2026-09-10 | Product principle: a few affordable changes, not a renovation. Outputs must stay true to the real room and feel achievable. Annie's words: people should feel they do not have to revamp the whole house or buy expensive pieces. The benchmark confirmed fidelity to the original photo is where existing apps fail, so this is a differentiator as well as a value.`
+- `D20 | 2026-09-14 | WhatsApp threads are ingested as minutes under meetings/, with the raw export kept locally and gitignored. Chats carry personal conversation that does not belong in a shared repo; the minutes keep the operational record and say what was left out, the same discretion rule as call transcripts.`
 - `D15 | 2026-09-09 | Test the built-in chat image tool first, with the user's OpenRouter Seedream 5.0 Pro as fallback. One living-room concept generated and saved locally under pipeline/output/big-blue-house/chat-trial with its prompt. Exact built-in model identity is not exposed. This is an unapproved style trial; Q5 stays open and the standalone generator image stage remains a stub.`

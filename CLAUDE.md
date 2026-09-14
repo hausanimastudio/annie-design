@@ -1,12 +1,14 @@
 # Annie Tanampai Design - project repo
 
 ## Overview
-A new virtual interior-design consultancy for short-term-rental hosts (Airbnb first, not
-limited to it): audit a property's photos, show the host a tailored before/after of what
-better design would look like, sell the design plan, then upsell marketing. Founded by
-Annie Tanampai (interior design, Airbnb host). Vincent Le (vincent@alphakek.ai) builds the
-automation and advises on the offer and lead generation. "Annie Tanampai Design" is a
-placeholder name until Q1 is answered.
+A localised virtual interior-design web app: a user uploads room photos, picks a style, and
+gets the room restyled with a few achievable changes plus a shopping list from Thai vendors
+(D16, 2026-09-10). Annie Tanampai's remote design consulting is the second-tier service.
+Airbnb hosts in Bangkok are the test market; the business began on 2026-09-03 as a
+consulting offer for them with an automated proposal engine, which still exists in
+`generator/` (its future role is Q11). Vincent Le (vincent@alphakek.ai) builds the product
+and the pipelines and advises on the offer. "Annie Tanampai Design" is a placeholder name
+until Q1 is answered.
 
 ## Repository
 - GitHub: github.com/vinnycorp/annie-design (private)
@@ -17,7 +19,9 @@ placeholder name until Q1 is answered.
 - **Plan + trackers: `annie-design-plan.md`** (repo root) - phases, workstreams, the
   timeline, and the Section 7 trackers (open questions, action items, decisions log) that
   drive `board.html`.
-- **Meetings: `meetings/`** - one folder per meeting, raw transcript untouched, cleaned
+- **Research: `docs/app-benchmark-2026-09-12.md`** - Annie's benchmark of four existing
+  AI interior apps; what to copy and what to beat.
+- **Meetings: `meetings/`** - one folder per meeting or ingested chat thread, raw export untouched (chats gitignored, D20), cleaned
   transcript and minutes generated, every decision filed in Section 7. The `/meeting-notes`
   skill runs the workflow; `meetings/README.md` holds the conventions, above all that a
   meeting produces `Q` rows, not edits to the source of truth.

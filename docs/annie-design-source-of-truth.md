@@ -2,108 +2,138 @@
 
 The WHAT and WHY. Facts that stay true until something changes them. The HOW and WHEN live
 in `annie-design-plan.md`. Anything not yet verified is marked **(unverified)** or
-**(draft)**. Last full review: 2026-09-09.
+**(draft)**. Last full review: 2026-09-14, after the pivot to a product (D16).
 
 ## 1. The business
 
-**What it sells.** Virtual interior-design consulting for short-term-rental hosts. The host
-sends photos of a listing; Annie returns an audit of what is holding the listing back and a
-design plan (styling, furniture, decor, lighting) they can execute themselves. Delivery is
-remote, so the client can be anywhere. Marketing help for the re-designed listing is the
-intended second product (D6).
+**What it is building.** A localised virtual interior-design web app. A user uploads photos
+of a room, picks one of a small set of styles, and gets the same room restyled with a few
+achievable changes, plus a list of the products used and where to buy them from Thai
+vendors. Annie's remote consulting is the second-tier service for people who want a human
+plan on top (D16). Decided 2026-09-10 on WhatsApp; minutes in
+`meetings/2026-09-10-whatsapp-app-pivot/`.
 
-**Why it exists.** Many local Airbnb listings, in Bangkok and across developing markets, sit
-with low bookings and low-quality guests. The owners have not invested in how the place
-looks. Annie's own Airbnb, styled in an Indochine vintage / modernism direction, books
-well against plainer neighbours. The pitch is that better design is a sales investment,
-not an expense, so the host's and Annie's interests are aligned (meeting 2026-09-03).
+**Where it came from.** The business started on 2026-09-03 as a consulting offer for
+Airbnb hosts with an automated audit-and-proposal engine (D1 to D7). The first image tests
+showed that a few small changes read as a big improvement, and Vincent's concern that
+pictures alone would not feel worth paying for led to grounding every image in real local
+products, which turned the proposal engine into a product anyone can use. The pilot host
+and other Airbnb hosts remain the test market. Whether the proposal engine keeps its
+original outreach role is Q11.
 
-**What makes it different.** Competing offers seen in host Facebook groups are property
-management or generic marketing. Nobody is saying "your listing is ugly, here is what it
-should look like." The differentiator is the sales side: an automated audit and a tailored,
-visual before/after proposal that reaches the host already personalised (D3, D4).
+**Why it can win.** Apps of this kind exist and none are localised (D17). Thai language and
+Thai products in baht are the edge, and a benchmark of four apps (see
+`app-benchmark-2026-09-12.md`) found that three of them ignore the original photo and the
+one with product sourcing points to North American and European vendors.
 
-**Name.** "Annie Tanampai Design" is a placeholder (Q1).
+**Product principle (D19).** A few affordable changes, not a renovation. Outputs stay true to
+the real room and every suggested piece is something the user can actually buy nearby.
+"They don't have to revamp the whole house, or buy super expensive pieces."
 
-**Stage.** Pre-revenue. One pilot property selected (see `pilot/`). No website, no brand,
-no pricing agreed.
+**Name.** "Annie Tanampai Design" is a placeholder (Q1). The app itself is unnamed.
+
+**Stage.** Pre-product, pre-revenue. Research done, no code for the app yet. The proposal
+generator (`generator/`) exists as a working prototype of the audit and rendering pieces.
 
 ## 2. The customer
 
-**Ideal customer (current reading, D2, D7).** An independent host with one property of
-several rooms, or several listings, in Bangkok first. Has money and needs bookings. Not the
-high-end segment yet, and not the absentee multi-condo investor. Multi-room or multi-listing
-matters because the acquisition cost is spent once and the relationship can carry
-recurring work.
+**Test market (D2, D16).** Independent short-term-rental hosts in Bangkok, starting with
+the pilot host. They have a listing that is not booking and photos that do not sell it.
+Hosts with several rooms or listings are preferred (D7).
 
-**Pains, in their words (unverified until first interviews).** Low bookings. Guests who are
-not the guests they want. A feeling that neighbours with nicer places are taking the
-business. A vague sense the listing looks dated, without knowing what to change.
+**Wider market (D17).** Anyone in Thailand with a room they want to improve on a small
+budget. Not professional designers: Annie's reading of the existing apps is that they are
+built for professionals and are not friendly to normal people.
 
-**Objections expected.** "I can take your ideas and do it myself" (answer: the value is the
-strategy and the walk-through, not the pictures; and proposals are cheap to send, so a
-stolen one costs little). "I cannot afford a designer" (answer: priced as a marketing spend
-a small host can carry, entry tier under a few hundred dollars).
+**Pains, in their words (unverified until first users).** Low bookings. Guests who are not
+the guests they want. A sense the place looks dated without knowing what to change. A
+belief that improving it means a renovation they cannot afford.
 
-**Where they are.** Host communities on Facebook, personal websites linking to a listing,
-Marketplace profiles with an email or phone. Not reachable through Airbnb messaging, which
-is off the table (D3).
+**What they will pay for (Vincent's view, 2026-09-10).** Ultimately marketing and sales, so
+everything is framed as getting bookings, not as decoration. Pictures alone risk reading as
+"nice, now what" or as generic AI output; the product list is what makes them actionable.
 
-**Buying trigger the proposal should create.** Urgency from comparison: what similar
-nearby listings that look better are doing (Q3).
+**Where they are.** Host communities on Facebook (the pilot host was found through the
+Airbnb Thailand pages), host websites, Marketplace profiles. Airbnb messaging is off
+limits (D3). For the wider market, distribution is undecided.
 
 ## 3. The offer (draft)
 
-Nothing here is agreed. Q2 and T9 own the answer.
+Nothing here is priced. Q2, Q10 and T9 own the answer.
 
-- Free 30-minute consultation, entered via the proposal (whether to keep it free is Q4).
-- Tiered project work. Annie's opening sketch: tier one, one room, virtual revamp, around
-  USD 100 for roughly three hours of her time. Higher tiers undefined.
-- Vincent's position from the meeting: keep entry pricing low because lead gen is cheap,
-  push toward recurring value (multi-room hosts, then marketing) so cash flow does not
-  depend on constantly replacing one-off clients. Annie prefers project-based to start.
-- Service boundary (D6): deliver the design plan and hand over. No supervision of physical
-  execution. Sourcing help is an open idea, not part of the offer.
-- Proof available now: the Heritage House & Garden Airbnb listings in Chiang Mai
-  (Superhost, multiple listings, strong reviews) and Annie's own listing (unverified which
-  one; T7).
+- **The app.** Free tier with a limited number of generations, because each image costs a
+  few cents; paid plans for more. Revenue candidates (Q10): usage fees, vendor affiliate
+  commissions (feasibility unknown), ads at volume, and vendors paying to be listed once
+  the app has distribution.
+- **Consulting, tier two.** Annie's remote design plan for people who want more than the
+  app gives. Earlier sketch: one room for about USD 100 and three hours (Q2). Service
+  boundary unchanged: the plan is delivered and handed over, no supervision of physical
+  work (D6).
+- **Proof available now.** The Heritage House & Garden Airbnb listings in Chiang Mai
+  (Superhost, multiple listings) and Annie's own listing (unverified which; T7).
 
-## 4. The proposal (what the automation produces)
+## 4. The product, as currently understood
 
-Sections agreed on 2026-09-03 (D4), in this order: who Annie is; the offer; an audit of
-the host's property naming the pain points; the solution; the benefits; before/after
-examples generated from the host's own photos; how to book a call. Short text, heavy on
-visuals. Level two: pull the host's own brand cues (colours, logo, font) into the document.
+- **Input.** Room photos from the user. **Choice.** Five or six house styles (Q13; Annie
+  defines them, T5). **Output.** The same room restyled, with each product labelled and
+  linked to a Thai vendor; no prices shown at first (D18).
+- **Catalogue.** Vendors are data sources: their sites or catalogues are ingested into a
+  product database on a schedule, and generation draws on that database (D18). Vendors
+  named so far: Mr. DIY, BoConcept, Index Living Mall, Podium **(unverified as partners;
+  named by Annie as examples of what buyers can access)**. Shortlist is T23.
+- **Features to copy from the benchmark.** Two-click onboarding to the canvas, a
+  before/after slider, budget and palette inputs, saved designs, a public gallery.
+  **To avoid.** Trial-first paywalls, surveys on first open, forced ads, watermarks that
+  feel punitive, mobile-only upload paths.
+- **Bar.** None of the benchmarked apps felt high-end or tasteful. That is the target look.
+- **Platform.** Web app first (D16). Mobile later if ever.
 
-## 5. People
+## 5. The proposal engine (kept)
+
+`generator/` turns a lead file into an audit and a proposal document, with the image stage
+stubbed. It is the working prototype of the audit logic and the render pipeline, and the
+lead schema is how a host is profiled (D13). Its role after the pivot is Q11: either it
+stays the outreach tool for the test market, or the app replaces it as the thing hosts are
+pitched.
+
+## 6. People
 
 | Person | Role | Contact |
 | --- | --- | --- |
-| Annie Tanampai | Founder. Design, offer, client relationship. Based in Belgium; in Thailand 2026-11-01 through December, Central America January to February 2027, back in Belgium by April 2027. | WhatsApp, Google Meet |
-| Vincent Le | Tooling, pipelines, lead-gen automation, offer advice. Family; not billing. | vincent@alphakek.ai |
+| Annie Tanampai | Founder. Design taste, the style set, the offer, vendor relationships, user research, the client relationship. Based in Belgium; in Thailand 2026-11-01 through December, Central America January to February 2027, back in Belgium by April 2027. Learning to build with Codex under Vincent's guidance (Q12, T24). | WhatsApp, Google Meet |
+| Vincent Le | Product, tooling, pipelines, lead-gen automation, offer advice. Family; not billing. | vincent@alphakek.ai |
 
-## 6. Tools and accounts (verified 2026-09-09 unless noted)
+## 7. Tools and accounts (verified 2026-09-14 unless noted)
 
-- Repo: github.com/vinnycorp/annie-design, private, board-only tracking (D9).
-- Coding agents: Claude Code and Codex, whichever the session prefers.
-- Image models to trial (T3, Q5): Seedream, Grok's image model, OpenAI. None chosen.
-- No website, domain, email sender, CRM, or social accounts exist yet **(unverified: Annie
-  may have personal accounts she intends to use; T7)**.
+- Repo: github.com/vinnycorp/annie-design, private, board-only tracking (D9). Annie is a
+  collaborator (T11).
+- Coding agents: Claude Code and Codex. Annie asked on 2026-09-14 whether to connect Codex
+  to GitHub herself (Q12).
+- Image models: one trial on 2026-09-09 compared a built-in chat image tool with Seedream
+  5.0 Pro via OpenRouter (D15); no model chosen (Q5).
+- Generator stack: Python, requests, jinja2, headless Edge for PDF (D14).
+- No website, domain, email sender, CRM, app hosting or social accounts exist yet
+  **(unverified: Annie may have personal accounts she intends to use; T7)**.
 
-## 7. Links
+## 8. Links
 
 - Annie's pilot data doc: https://docs.google.com/document/d/1MNMuCBWQgjE0oQ1C4uU63MuqsN-4xPCsm9bggtIG4Nc/edit
+- Annie's app comparison (Word doc on Drive): https://docs.google.com/document/d/1BmusQxVC_7DOJKV3ZraALdh3leN5tGDr/edit
+- Annie's app screenshots folder: https://drive.google.com/drive/folders/10vjjx7QtjvqbB-gJwMDICYSSb0UGUwMO
 - Pilot listing, Big Blue House: https://www.airbnb.com/rooms/1763547168618967488
-- Pilot competitor list: see `pilot/big-blue-house/README.md`
+- Reference: levels.io on building interiorai.com in five days: https://levels.io/how-i-built-interiorai-com-in-5-days and https://interiorai.com/
+- Reference: Remodel AI's list of AI interior apps: https://www.remodelai.io/blog/best-ai-interior-design-apps
 
-## 8. Glossary
+## 9. Glossary
 
 - **Audit** - the automated read of a listing's photos and copy that names what is wrong.
-- **Before/after** - the host's photo and the AI-remixed version in Annie's target style.
-- **Proposal engine** - the pipeline that turns a listing URL into a proposal document.
-- **Pilot** - one real property used to build and test the whole workflow end to end (D5).
+- **Before/after** - the user's photo and the restyled version in one of the app's styles.
+- **Catalogue** - the product database ingested from vendor sites (D18).
+- **Proposal engine** - `generator/`, lead file in, proposal document out.
+- **Pilot** - Big Blue House, the one real property the workflow is built on (D5, D12).
+- **Style set** - the five or six looks the app offers (Q13).
 
-## 9. The voice (not written)
+## 10. The voice (not written)
 
-No brand voice exists yet. Do not draft outreach copy in a made-up voice; file it under T14
-when the time comes, with three real example sentences from Annie.
+No brand voice exists yet. Do not draft outreach or app copy in a made-up voice; T14 asks
+Annie for three example sentences and three things it must never sound like.

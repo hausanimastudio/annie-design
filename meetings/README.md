@@ -52,6 +52,13 @@ The cleaner reads three export formats: `Speaker 1   00:42` (timestamped), `[Spe
 standalone `HH:MM:SS` line every minute or so). For the Meet format the `speakers` keys in
 `meeting.json` are the exported names.
 
+## Chat threads
+
+A WhatsApp thread that changes the plan is ingested the same way as a call, minus the
+cleaner: the export goes in the meeting folder as `chat-raw.md` (gitignored, D20), the
+minutes are written from it, and the rows land in Section 7. The slug is the channel and
+the purpose, e.g. `2026-09-10-whatsapp-app-pivot`.
+
 ## Conventions
 
 - **The raw export is the record.** Everything else is derived and can be rebuilt.
@@ -75,3 +82,4 @@ standalone `HH:MM:SS` line every minute or so). For the Meet format the `speaker
 | Date | Meeting | Decisions |
 | --- | --- | --- |
 | 2026-09-03 | [Google Meet - is there a business here, and how would it work](2026-09-03-google-meet-annie-vincent/minutes.md) | D1-D8 |
+| 2026-09-10 | [WhatsApp thread - from proposals to a product](2026-09-10-whatsapp-app-pivot/minutes.md) | D16-D19 |
