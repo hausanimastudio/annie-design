@@ -1,4 +1,6 @@
-# Product brief: the app (draft 1, 2026-09-14)
+# Product brief: the app (draft 1, 2026-09-14; superseded for MVP scope)
+
+> The signed-off MVP refinement is in `mvp-signed-off.md` (2026-09-21). This document remains the original research-backed brief and background argument.
 
 What we are building, for whom, why it will beat what exists, and what the first version
 contains. Written from the 2026-09-10 pivot (D16 to D19), Annie's benchmark

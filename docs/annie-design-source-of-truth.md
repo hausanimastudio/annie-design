@@ -6,12 +6,14 @@ in `annie-design-plan.md`. Anything not yet verified is marked **(unverified)** 
 
 ## 1. The business
 
-**What it is building.** A localised virtual interior-design web app. A user uploads photos
-of a room, picks one of a small set of styles, and gets the same room restyled with a few
-achievable changes, plus a list of the products used and where to buy them from Thai
-vendors. Annie's remote consulting is the second-tier service for people who want a human
-plan on top (D16). Decided 2026-09-10 on WhatsApp; minutes in
-`meetings/2026-09-10-whatsapp-app-pivot/`.
+**What it is building.** A localised virtual interior-design web app. A user uploads a
+room photo, picks one of six styles, and gets the same room restyled with a few achievable
+changes, plus a connected "Shop the room" view of the products that create the look. The
+product is designed to recommend items people can buy locally in their own market; Thailand
+is the first language and vendor-catalogue market, not the permanent boundary of the brand.
+Annie's remote consulting is the second-tier service for people who want a human plan on
+top (D16, D27). Decided 2026-09-10 on WhatsApp; refined and signed off 2026-09-21.
+The original pivot minutes are in `meetings/2026-09-10-whatsapp-app-pivot/`.
 
 **Where it came from.** The business started on 2026-09-03 as a consulting offer for
 Airbnb hosts with an automated audit-and-proposal engine (D1 to D7). The first image tests
@@ -21,8 +23,9 @@ products, which turned the proposal engine into a product anyone can use. The pi
 and other Airbnb hosts remain the test market, and the MVP comes before the proposal to
 the pilot host (D21).
 
-**Why it can win.** Apps of this kind exist and none are localised (D17). Thai language and
-Thai products in baht are the edge, and a benchmark of four apps (see
+**Why it can win.** Apps of this kind exist and none are localised for the first market
+(D17). Thai language and locally available products in baht are the first implementation
+of an expandable localisation layer, and a benchmark of four apps (see
 `app-benchmark-2026-09-12.md`) found that three of them ignore the original photo and the
 one with product sourcing points to North American and European vendors.
 
@@ -32,8 +35,10 @@ the real room and every suggested piece is something the user can actually buy n
 
 **Name.** "Annie Tanampai Design" is a placeholder (Q1). The app itself is unnamed.
 
-**Stage.** Pre-product, pre-revenue. Research done, no code for the app yet. The proposal
-generator (`generator/`) exists as a working prototype of the audit and rendering pieces.
+**Stage.** Pre-product, pre-revenue. The MVP scope is signed off and a basic Next.js web
+app shell exists; branding, catalogue data, image-model testing and the product experience
+remain to be built. The proposal generator (`generator/`) exists as a working prototype of
+the audit and rendering pieces.
 
 ## 2. The customer
 
@@ -74,21 +79,34 @@ Nothing here is priced. Q2, Q10 and T9 own the answer.
 
 ## 4. The product, as currently understood
 
-- **Input.** Room photos from the user. **Choice.** Five or six house styles (Q13; Annie
-  defines them, T5). **Output.** The same room restyled, with each product labelled and
-  linked to a Thai vendor; no prices shown at first (D18).
+- **Input.** Room photos from the user. **Choice.** Six house styles: Dopamine Decor,
+  Indochine Vintage, Japandi, Tropical Brutalism, Modern Minimalism, and Tropical
+  Bohemian. Their visual definitions are in `docs/style-guide.md`; T5 still owns the
+  complete reference-image library.
+- **Output.** The same room restyled with small, achievable changes. The "Shop the room"
+  view connects subtle hotspots on the after-image to the matching editorial product cards
+  below it: a tap on either highlights the same recommended item. Product images are
+  illustrative and directional in the MVP; a generated object does not need to be an exact
+  visual copy of the source product. No prices shown at first (D18, D27).
 - **Catalogue.** Vendors are data sources: their sites or catalogues are ingested into a
-  product database on a schedule, and generation draws on that database (D18). Vendors
-  named so far: Mr. DIY, BoConcept, Index Living Mall, Podium **(unverified as partners;
-  named by Annie as examples of what buyers can access)**. Shortlist is T23.
+  product database, and generation is tested against that database (D18). The signed-off
+  shortlist is HomePro, Mr. DIY, IKEA, Do Home, Papaya Studio and Kamala Antique; HomePro
+  is the first local catalogue candidate, pending technical feasibility. The list and each
+  vendor's role are in `docs/vendor-shortlist.md`. Regular catalogue refresh follows a
+  successful small-catalogue test; it does not block that first test.
 - **Features to copy from the benchmark.** Two-click onboarding to the canvas, a
   before/after slider, budget and palette inputs, saved designs, a public gallery.
   **To avoid.** Trial-first paywalls, surveys on first open, forced ads, watermarks that
   feel punitive, mobile-only upload paths.
 - **Bar.** None of the benchmarked apps felt high-end or tasteful. That is the target look.
-- **Platform.** Web app first (D16), Next.js on Vercel with Neon Postgres and OpenRouter for images (D22). Thai and English from day one (D24). Two free generations without sign-up, then email (D23). Mobile later if ever.
+- **Platform.** Web app first (D16), Next.js on Vercel with Neon Postgres. GPT Image 2.5
+  is used through Codex/ChatGPT subscription access for controlled test renders; OpenRouter
+  remains the configurable server-side backup model route for the live app (D27). Thai and
+  English ship first (D24), with the platform designed for further languages and local
+  catalogues. Two free generations without sign-up, then email (D23). Mobile later if ever.
 - **Catalogue sourcing.** Scraped from vendor sites; every product links back to the vendor's page (D25). One vendor in the MVP.
-- **Brief.** `product-brief.md` holds the journey, the MVP scope and the taste bar.
+- **Brief.** `docs/mvp-signed-off.md` holds the signed-off MVP journey and scope;
+  `product-brief.md` remains the earlier research-backed draft.
 
 ## 5. The proposal engine (kept)
 
