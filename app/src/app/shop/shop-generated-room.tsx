@@ -11,6 +11,7 @@ type Material = "woven" | "patterned" | "high-pile" | "green-high-pile" | "smoot
 type Hotspot = { category: Category; material: Material; x: number; y: number };
 type SavedRoom = { dataUrl: string; style: StyleId; hotspots?: Hotspot[] };
 type ProductRef = { index: number; href: string; vendor: string };
+type SimilarItem = { name: string; vendor: string; href: string; note: string };
 
 const catalogue: Record<StyleId, Record<Category, ProductRef>> = {
   "dopamine-decor": { curtain: { index: 0, href: "https://www.homepro.co.th/p/1262290", vendor: "HomePro" }, chair: { index: 1, href: "https://www.homepro.co.th/p/1112338", vendor: "HomePro" }, rug: { index: 2, href: "https://www.ikea.com/th/en/p/ikea-ps-2026-rug-low-pile-off-white-red-30619401/", vendor: "IKEA" }, storage: { index: 3, href: "https://www.indexlivingmall.com/120027949", vendor: "Index Living Mall" } },
@@ -26,6 +27,29 @@ const rugLinks: Record<"woven" | "patterned" | "high-pile" | "green-high-pile", 
   patterned: { index: 0, href: "https://www.ikea.com/th/en/p/ikea-ps-2026-rug-low-pile-off-white-red-30619401/", vendor: "IKEA" },
   "high-pile": { index: 0, href: "https://www.ikea.com/th/en/p/aerende-rug-high-pile-off-white-50628782/", vendor: "IKEA" },
   "green-high-pile": { index: 0, href: "https://www.ikea.com/th/en/p/tagspar-rug-high-pile-green-30576699/", vendor: "IKEA" },
+};
+
+// Starter data for the visual-search experience. Every option goes to a
+// retailer product page, never to a vendor home page. More options can be
+// added safely as the verified catalogue grows.
+const similarItems: Record<Category, SimilarItem[]> = {
+  curtain: [
+    { name: "MALINE UV green eyelet curtain", vendor: "HomePro", href: "https://www.homepro.co.th/p/1262290", note: "A saturated option for a more layered window treatment." },
+    { name: "CURVE UV cream eyelet curtain", vendor: "HomePro", href: "https://www.homepro.co.th/p/1306643", note: "A quieter, light-filtering alternative." },
+  ],
+  chair: [
+    { name: "SPRING CHOCO woven rattan chair", vendor: "HomePro", href: "https://www.homepro.co.th/p/1112338", note: "A relaxed woven option for a warm, tropical feel." },
+    { name: "DECOS SC037 woven chair", vendor: "DoHome", href: "https://www.dohome.co.th/product/heap-steel-chair-no-sc037-brown-10254676", note: "A darker, more structured woven alternative." },
+  ],
+  rug: [
+    { name: "LOHALS natural jute rug", vendor: "IKEA", href: "https://www.ikea.com/th/en/p/lohals-rug-flatwoven-natural-50511287/", note: "A natural flatweave with visible texture." },
+    { name: "ÄRENDE off-white high-pile rug", vendor: "IKEA", href: "https://www.ikea.com/th/en/p/aerende-rug-high-pile-off-white-50628782/", note: "A soft, quiet option for a minimal room." },
+    { name: "IKEA PS 2026 graphic rug", vendor: "IKEA", href: "https://www.ikea.com/th/en/p/ikea-ps-2026-rug-low-pile-off-white-red-30619401/", note: "A bolder pattern for a playful or collected room." },
+  ],
+  storage: [
+    { name: "MIYAZAKI walnut sideboard", vendor: "Index Living Mall", href: "https://www.indexlivingmall.com/120027949", note: "A clean, warm-timber storage choice." },
+    { name: "Warm timber storage cabinet", vendor: "HomePro", href: "https://www.homepro.co.th/p/1257781", note: "A compact alternative for adding practical storage." },
+  ],
 };
 
 export default function ShopGeneratedRoom({ strings: t }: { strings: Strings }) {
@@ -77,7 +101,10 @@ export default function ShopGeneratedRoom({ strings: t }: { strings: Strings }) 
     const product = rugVariant
       ? t.rugVariants[rugVariant]
       : t.products[room.style as keyof typeof t.products][standard.index];
-    return { ...hotspot, ...link, product };
+    const options = similarItems[hotspot.category];
+    const primary: SimilarItem = { name: product.name, vendor: link.vendor, href: link.href, note: product.reason };
+    const alternatives = options.filter((option) => option.href !== primary.href);
+    return { ...hotspot, ...link, product, primary, alternatives };
   });
   const active = recommendations[Math.min(selected, recommendations.length - 1)];
 
@@ -101,6 +128,8 @@ export default function ShopGeneratedRoom({ strings: t }: { strings: Strings }) 
               aria-label={recommendation.product.name}
               aria-pressed={selected === index}
               onClick={() => setSelected(index)}
+              onMouseEnter={() => setSelected(index)}
+              onFocus={() => setSelected(index)}
               className={`absolute -translate-x-1/2 -translate-y-1/2 grid h-10 w-10 place-items-center rounded-full border-2 border-white text-sm font-semibold shadow-lg ring-2 ring-black/10 transition ${selected === index ? "bg-accent text-white scale-110" : "bg-paper/95 text-ink hover:bg-white hover:scale-110"}`}
               style={{ left: `${recommendation.x}%`, top: `${recommendation.y}%` }}
             >
@@ -119,6 +148,17 @@ export default function ShopGeneratedRoom({ strings: t }: { strings: Strings }) 
           <a href={active.href} target="_blank" rel="noreferrer" className="inline-flex w-full items-center justify-center bg-ink px-4 py-3 text-sm font-medium text-white hover:bg-accent transition-colors">
             {`${t.openVendor.replace("{vendor}", active.vendor)}`} ↗
           </a>
+          <div className="mt-6 border-t border-line pt-5">
+            <p className="text-xs uppercase tracking-[0.12em] text-muted mb-3">Similar pieces to compare</p>
+            <div className="grid gap-2">
+              {[active.primary, ...active.alternatives].map((item) => (
+                <a key={item.href} href={item.href} target="_blank" rel="noreferrer" className="group border border-line bg-paper p-3 transition-colors hover:border-accent hover:bg-white">
+                  <span className="block text-sm font-medium text-ink group-hover:text-accent">{item.name} ↗</span>
+                  <span className="mt-1 block text-xs text-muted">{item.vendor} · {item.note}</span>
+                </a>
+              ))}
+            </div>
+          </div>
           <p className="mt-3 text-xs leading-relaxed text-muted">{t.availability}</p>
         </aside>
       </div>
