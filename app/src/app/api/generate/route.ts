@@ -1,16 +1,14 @@
 import { NextRequest } from "next/server";
+import { DEMO_PLACEHOLDERS } from "@/lib/demo-placeholders";
 import { analyseGeneratedRoom, generateImage, isConfigured, type DetectedHotspot } from "@/lib/openrouter";
+import { placeholderEnabled } from "@/lib/placeholder-mode";
 import { KEEP_THE_ROOM, STYLES } from "@/lib/styles";
 
-// POST multipart: photo (file), style (id). Returns { dataUrl, model, elapsedMs }.
-// No free-tier accounting yet (T29) and no product labels yet (T22): this is the
-// bare restyle so the deployment can be exercised end to end.
+// Development mode deliberately never calls an image or vision API. The
+// uploaded photo remains in the browser as the before image; this endpoint
+// returns a saved local after image for the selected style at zero cost.
 const MAX_BYTES = 10 * 1024 * 1024;
-
 export async function POST(req: NextRequest) {
-  if (!isConfigured()) {
-    return Response.json({ error: "not_wired" }, { status: 501 });
-  }
   const form = await req.formData();
   const photo = form.get("photo");
   const styleId = String(form.get("style") ?? "");
@@ -20,6 +18,21 @@ export async function POST(req: NextRequest) {
   }
   if (photo.size > MAX_BYTES || !/^image\/(jpeg|png|webp)$/.test(photo.type)) {
     return Response.json({ error: "bad_image" }, { status: 400 });
+  }
+  if (placeholderEnabled(process.env.USE_PLACEHOLDER)) {
+    const placeholder = DEMO_PLACEHOLDERS[style.id];
+    return Response.json({
+      dataUrl: placeholder.imageUrl,
+      hotspots: placeholder.hotspots,
+      model: "local-demo-placeholder",
+      elapsedMs: 0,
+      cost: 0,
+      demo: true,
+    });
+  }
+
+  if (!isConfigured()) {
+    return Response.json({ error: "not_wired" }, { status: 501 });
   }
   const bytes = Buffer.from(await photo.arrayBuffer());
   const dataUrl = `data:${photo.type};base64,${bytes.toString("base64")}`;
@@ -31,10 +44,9 @@ export async function POST(req: NextRequest) {
     try {
       hotspots = await analyseGeneratedRoom(result.dataUrl);
     } catch (analysisError) {
-      // The room itself remains useful if the optional product-matching call is unavailable.
       console.error("room analysis failed", analysisError);
     }
-    return Response.json({ dataUrl: result.dataUrl, model: result.model, elapsedMs: result.elapsedMs, cost: result.cost, hotspots });
+    return Response.json({ dataUrl: result.dataUrl, model: result.model, elapsedMs: result.elapsedMs, cost: result.cost, hotspots, demo: false });
   } catch (err) {
     console.error("generate failed", err);
     const message = err instanceof Error ? err.message : "Image generation failed";

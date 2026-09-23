@@ -9,13 +9,17 @@ English from day one (D24).
 
 ```bash
 cd app
-cp .env.example .env.local   # fill OPENROUTER_API_KEY to generate; leave empty to run the shell
+cp .env.example .env.local   # keep USE_PLACEHOLDER=true for zero-cost local testing
 npm install
 npm run dev
 ```
 
 `/` landing, `/try` upload and restyle, `/api/health` shows what is configured,
 `/api/locale?l=th` switches language (cookie).
+
+`USE_PLACEHOLDER=true` makes every restyle use a saved local output and prevents
+all image-generation and vision API requests. Set it to `false` only when Annie
+explicitly approves paid live generation; then `OPENROUTER_API_KEY` is required.
 
 ## Local-only development
 

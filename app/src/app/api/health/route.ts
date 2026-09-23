@@ -8,6 +8,7 @@ export async function GET() {
     db: dbConfigured(),
     images: imagesConfigured(),
     model: process.env.IMAGE_MODEL ?? "default",
+    usePlaceholder: process.env.USE_PLACEHOLDER !== "false",
     time: new Date().toISOString(),
   });
 }
