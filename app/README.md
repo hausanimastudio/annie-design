@@ -1,8 +1,9 @@
 # Annie Design app
 
 The web app (D16): upload a room photo, pick a style, get the room restyled with buyable
-changes. Placeholder name (Q17). Next.js on Vercel, Neon Postgres, OpenRouter for images
-(D22). Thai and English from day one (D24).
+changes. Placeholder name (Q17). Next.js for local development; Vercel, Neon and OpenRouter
+are launch-stage infrastructure, not part of the current local test workflow. Thai and
+English from day one (D24).
 
 ## Run
 
@@ -16,9 +17,16 @@ npm run dev
 `/` landing, `/try` upload and restyle, `/api/health` shows what is configured,
 `/api/locale?l=th` switches language (cookie).
 
-## Deploy
+## Local-only development
 
-Vercel project `annie-design` under scope `vinnycorp` (Q15). From `app/`:
+Run the app locally with `npm run dev`. Do not deploy it to Vercel unless Annie explicitly
+asks to prepare a launch. The existing Vercel project is owned by Vincent and Annie is not
+currently a team member (D29).
+
+## Future Vercel deployment
+
+When Annie is ready to launch, the Vercel project is `annie-design` under scope `vinnycorp`
+(Q15). From `app/`:
 
 ```bash
 npx vercel --scope vinnycorp          # preview

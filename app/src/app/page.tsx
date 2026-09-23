@@ -12,6 +12,9 @@ export default async function Home() {
         <Link href="/try" className="inline-block bg-accent text-white px-6 py-3 font-medium hover:opacity-90">
           {t.home.cta}
         </Link>
+        <Link href="/demo" className="ml-5 inline-block border-b border-ink pb-1 text-sm font-medium text-ink hover:text-accent hover:border-accent">
+          {t.home.demoCta}
+        </Link>
         <p className="mt-6 text-sm text-muted">{t.home.principle}</p>
       </div>
       <div className="grid grid-cols-2 gap-3">

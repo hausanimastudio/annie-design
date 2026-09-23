@@ -1,17 +1,20 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import type en from "@/messages/en.json";
 
 type Strings = (typeof en)["try"];
 type Props = { strings: Strings; styles: { id: string; name: string }[] };
+type GeneratedResult = { dataUrl: string; hotspots?: unknown[] };
 
 export default function TryForm({ strings: t, styles }: Props) {
+  const router = useRouter();
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const [style, setStyle] = useState(styles[0]?.id ?? "");
   const [busy, setBusy] = useState(false);
-  const [result, setResult] = useState<string | null>(null);
+  const [result, setResult] = useState<GeneratedResult | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   function onFile(f: File | null) {
@@ -35,15 +38,26 @@ export default function TryForm({ strings: t, styles }: Props) {
       if (res.status === 501) {
         setError(t.notWired);
       } else if (!res.ok) {
-        setError(t.errorGeneric);
+        const json = (await res.json().catch(() => null)) as { message?: string } | null;
+        setError(json?.message ? `${t.errorGeneric} ${json.message}` : t.errorGeneric);
       } else {
-        const json = (await res.json()) as { dataUrl: string };
-        setResult(json.dataUrl);
+        const json = (await res.json()) as GeneratedResult;
+        setResult({ dataUrl: json.dataUrl, hotspots: json.hotspots ?? [] });
       }
     } catch {
       setError(t.errorGeneric);
     } finally {
       setBusy(false);
+    }
+  }
+
+  function shopResult() {
+    if (!result) return;
+    try {
+      sessionStorage.setItem("annie-design:latest-room", JSON.stringify({ ...result, style }));
+      router.push("/shop");
+    } catch {
+      setError(t.saveResultError);
     }
   }
 
@@ -95,9 +109,12 @@ export default function TryForm({ strings: t, styles }: Props) {
           )}
           {result && (
             <figure>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={result} alt="" className="w-full aspect-[4/3] object-cover border border-line" />
-              <figcaption className="mt-2 text-xs text-muted">{t.productsSoon}</figcaption>
+              <button type="button" onClick={shopResult} className="group block w-full text-left">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={result.dataUrl} alt={t.resultTitle} className="w-full aspect-[4/3] object-cover border border-line transition-opacity group-hover:opacity-90" />
+                <span className="mt-3 inline-flex bg-ink px-4 py-2 text-sm font-medium text-white group-hover:bg-accent">{t.shopResult} ↗</span>
+              </button>
+              <figcaption className="mt-2 text-xs text-muted">{t.shopResultHint}</figcaption>
             </figure>
           )}
         </div>
