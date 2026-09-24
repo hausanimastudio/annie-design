@@ -1,17 +1,22 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent, type PointerEvent } from "react";
 import type en from "@/messages/en.json";
+import type { CuratedProduct, CuratedRecommendation } from "@/lib/demo-placeholders";
 import type { StyleId } from "@/lib/styles";
 
 type Strings = (typeof en)["shop"];
 type Category = "curtain" | "chair" | "rug" | "storage";
 type Material = "woven" | "patterned" | "high-pile" | "green-high-pile" | "smooth" | "other";
 type Hotspot = { category: Category; material: Material; x: number; y: number };
-type SavedRoom = { dataUrl: string; style: StyleId; hotspots?: Hotspot[] };
+type SavedRoom = { dataUrl: string; style: StyleId; hotspots?: Hotspot[]; recommendations?: CuratedRecommendation[] };
 type ProductRef = { index: number; href: string; vendor: string };
 type SimilarItem = { name: string; vendor: string; href: string; note: string };
+
+function asSimilarItem(product: CuratedProduct): SimilarItem {
+  return { name: product.name, vendor: product.vendor, href: product.href, note: product.reason };
+}
 
 const catalogue: Record<StyleId, Record<Category, ProductRef>> = {
   "dopamine-decor": { curtain: { index: 0, href: "https://www.homepro.co.th/p/1262290", vendor: "HomePro" }, chair: { index: 1, href: "https://www.homepro.co.th/p/1112338", vendor: "HomePro" }, rug: { index: 2, href: "https://www.ikea.com/th/en/p/ikea-ps-2026-rug-low-pile-off-white-red-30619401/", vendor: "IKEA" }, storage: { index: 3, href: "https://www.indexlivingmall.com/120027949", vendor: "Index Living Mall" } },
@@ -55,6 +60,8 @@ const similarItems: Record<Category, SimilarItem[]> = {
 export default function ShopGeneratedRoom({ strings: t }: { strings: Strings }) {
   const [room, setRoom] = useState<SavedRoom | null>(null);
   const [selected, setSelected] = useState(0);
+  const [lensMode, setLensMode] = useState(false);
+  const [lensPosition, setLensPosition] = useState({ x: 50, y: 50 });
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
@@ -80,7 +87,7 @@ export default function ShopGeneratedRoom({ strings: t }: { strings: Strings }) 
     );
   }
 
-  if (!room.hotspots?.length) {
+  if (!room.hotspots?.length && !room.recommendations?.length) {
     return (
       <section className="max-w-xl py-14">
         <p className="text-xs uppercase tracking-[0.14em] text-accent font-medium mb-3">{t.eyebrow}</p>
@@ -91,8 +98,7 @@ export default function ShopGeneratedRoom({ strings: t }: { strings: Strings }) 
     );
   }
 
-  const hotspots = room.hotspots;
-  const recommendations = hotspots.map((hotspot) => {
+  const fallbackRecommendations = (room.hotspots ?? []).map((hotspot) => {
     const standard = catalogue[room.style][hotspot.category];
     const rugVariant = hotspot.category === "rug" && (hotspot.material === "woven" || hotspot.material === "patterned" || hotspot.material === "high-pile" || hotspot.material === "green-high-pile")
       ? hotspot.material
@@ -106,7 +112,43 @@ export default function ShopGeneratedRoom({ strings: t }: { strings: Strings }) 
     const alternatives = options.filter((option) => option.href !== primary.href);
     return { ...hotspot, ...link, product, primary, alternatives };
   });
+  const recommendations = room.recommendations?.length
+    ? room.recommendations.map((recommendation) => {
+        const product = recommendation.products[0]!;
+        const alternatives = recommendation.products.slice(1);
+        return {
+          ...recommendation,
+          product,
+          href: product.href,
+          vendor: product.vendor,
+          primary: asSimilarItem(product),
+          alternatives: alternatives.map(asSimilarItem),
+        };
+      })
+    : fallbackRecommendations;
   const active = recommendations[Math.min(selected, recommendations.length - 1)];
+
+  function updateLensPosition(event: PointerEvent<HTMLDivElement>) {
+    const bounds = event.currentTarget.getBoundingClientRect();
+    setLensPosition({
+      x: ((event.clientX - bounds.left) / bounds.width) * 100,
+      y: ((event.clientY - bounds.top) / bounds.height) * 100,
+    });
+  }
+
+  function captureNearestProduct(event: MouseEvent<HTMLDivElement>) {
+    if (!lensMode || (event.target as HTMLElement).closest("button")) return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const x = ((event.clientX - bounds.left) / bounds.width) * 100;
+    const y = ((event.clientY - bounds.top) / bounds.height) * 100;
+    const nearest = recommendations.reduce((bestIndex, item, index) => {
+      const distance = Math.hypot(item.x - x, item.y - y);
+      const bestDistance = Math.hypot(recommendations[bestIndex].x - x, recommendations[bestIndex].y - y);
+      return distance < bestDistance ? index : bestIndex;
+    }, 0);
+    setSelected(nearest);
+    setLensMode(false);
+  }
 
   return (
     <section className="py-10 md:py-14">
@@ -117,10 +159,47 @@ export default function ShopGeneratedRoom({ strings: t }: { strings: Strings }) 
       </div>
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
-        <div className="relative overflow-hidden bg-pale shadow-[0_22px_60px_rgba(54,35,24,.18)]">
+        <div
+          className={`relative overflow-hidden bg-pale shadow-[0_22px_60px_rgba(54,35,24,.18)] ${lensMode ? "cursor-crosshair" : ""}`}
+          onPointerMove={lensMode ? updateLensPosition : undefined}
+          onClick={captureNearestProduct}
+        >
           {/* The after-image is saved locally in this browser between the two screens. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={room.dataUrl} alt={t.imageAlt} className="block w-full h-auto" />
+          <button
+            type="button"
+            aria-pressed={lensMode}
+            onClick={(event) => {
+              event.stopPropagation();
+              setLensMode((enabled) => !enabled);
+            }}
+            className={`absolute right-3 top-3 z-10 inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium shadow-lg transition-colors ${lensMode ? "bg-accent text-white" : "bg-white/95 text-ink hover:bg-white"}`}
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5" stroke="currentColor" strokeWidth="1.8">
+              <rect x="4.5" y="4.5" width="12.6" height="12.6" rx="2" />
+              <path d="m15.5 15.5 5 5M8 10.8h5.6M10.8 8v5.6" />
+            </svg>
+            {lensMode ? t.lensActive : t.lensLabel}
+          </button>
+          {lensMode && (
+            <>
+              <div className="pointer-events-none absolute inset-x-0 top-0 bg-ink/75 px-4 py-2.5 pr-40 text-sm text-white sm:pr-44">
+                {t.lensInstruction}
+              </div>
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute h-24 w-24 -translate-x-1/2 -translate-y-1/2 rounded-2xl border-[3px] border-white shadow-[0_2px_16px_rgba(0,0,0,.55)]"
+                style={{
+                  left: `${lensPosition.x}%`,
+                  top: `${lensPosition.y}%`,
+                  backgroundImage: `url("${room.dataUrl}")`,
+                  backgroundSize: "250% 250%",
+                  backgroundPosition: `${lensPosition.x}% ${lensPosition.y}%`,
+                }}
+              />
+            </>
+          )}
           {recommendations.map((recommendation, index) => (
             <button
               key={`${recommendation.category}-${index}`}
