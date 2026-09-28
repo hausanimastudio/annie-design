@@ -1,5 +1,5 @@
 import { NextRequest } from "next/server";
-import { analyseGeneratedRoom, generateImage, isConfigured, type DetectedHotspot } from "@/lib/openrouter";
+import { generateImage, isConfigured } from "@/lib/openrouter";
 import { KEEP_THE_ROOM, STYLES } from "@/lib/styles";
 
 // POST multipart: photo (file), style (id). Returns { dataUrl, model, elapsedMs }.
@@ -27,14 +27,7 @@ export async function POST(req: NextRequest) {
 
   try {
     const result = await generateImage({ imageDataUrl: dataUrl, prompt });
-    let hotspots: DetectedHotspot[] = [];
-    try {
-      hotspots = await analyseGeneratedRoom(result.dataUrl);
-    } catch (analysisError) {
-      // The room itself remains useful if the optional product-matching call is unavailable.
-      console.error("room analysis failed", analysisError);
-    }
-    return Response.json({ dataUrl: result.dataUrl, model: result.model, elapsedMs: result.elapsedMs, cost: result.cost, hotspots });
+    return Response.json({ dataUrl: result.dataUrl, model: result.model, elapsedMs: result.elapsedMs, cost: result.cost });
   } catch (err) {
     console.error("generate failed", err);
     const message = err instanceof Error ? err.message : "Image generation failed";
