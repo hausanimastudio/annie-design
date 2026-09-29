@@ -32,133 +32,35 @@
     "generating": "Working on it. This takes up to a minute.",
     "freeLeft": "{n} free tries left",
     "resultTitle": "Here is your room",
-    "productsTitle": "What changed",
-    "productsSoon": "Product labels arrive once the catalogue is connected.",
     "shopResult": "Shop this room",
-    "shopResultHint": "Select the image to explore a few style directions and where to browse.",
+    "shopResultHint": "Open the room image and move the square frame over it.",
     "saveResultError": "We could not keep this image open for shopping. Please generate it again.",
     "errorGeneric": "That did not work. Try another photo.",
     "notWired": "Image generation is not connected on this deployment yet."
   },
   "shop": {
     "eyebrow": "Shop this room · prototype",
-    "title": "A few achievable directions for this room.",
-    "lead": "Select a numbered detail to see the kind of change to make and a suitable vendor to browse.",
-    "imageAlt": "Your restyled room with shopping directions.",
-    "directionLabel": "Direction",
-    "itemLabel": "Selected product",
-    "priceLabel": "Price",
-    "priceUnavailable": "Check the latest price on the retailer site.",
-    "vendorLabel": "Browse at",
-    "openVendor": "View at {vendor}",
-    "availability": "Prices and availability can change by location and promotion.",
-    "directional": "These are style directions, not exact product matches yet. Exact product hotspots appear only after a product has been verified against the generated object.",
-    "emptyTitle": "Your restyled room is not open.",
-    "emptyLead": "Generate a room first, then select its image to explore the shopping directions.",
-    "emptyAction": "Create a room",
-    "analysisTitle": "This room needs an image-specific product check.",
-    "analysisLead": "Generate the room again so we can place recommendations only on the objects visible in this image.",
-    "analysisAction": "Generate a new room",
-    "products": {
-      "dopamine-decor": [
-        { "name": "MALINE UV green eyelet curtain", "detail": "HOME LIVING STYLE MALINE UV · 140 × 160 cm", "price": "฿699", "reason": "A saturated green window layer is an easy way to make the room feel more playful and intentional." },
-        { "name": "PE rattan chair", "detail": "SPRING CHOCO · woven PE rattan chair", "price": "฿699", "reason": "The sculptural woven silhouette gives the dining area personality without changing the whole room." },
-        { "name": "Off-white and red graphic rug", "detail": "IKEA PS 2026 · 170 × 240 cm", "price": "฿7,990", "reason": "The red graphic pattern brings colour and energy down to the floor." },
-        { "name": "Miyazaki walnut sideboard", "detail": "INDEX LIVING MALL MIYAZAKI · 160 × 45 × 80 cm", "price": "฿17,990", "reason": "A warm storage piece creates a confident focal point without any renovation work." }
-      ],
-      "indochine-vintage": [
-        { "name": "MALINE UV green eyelet curtain", "detail": "HOME LIVING STYLE MALINE UV · 140 × 160 cm", "price": "฿699", "reason": "The moss-green tone adds a deeper, heritage-inspired layer around the window." },
-        { "name": "Brown woven rattan chair", "detail": "DECOS SC037 · woven-rattan steel chair", "price": "฿499", "reason": "The dark brown and woven texture suit the teak-and-rattan direction of the room." },
-        { "name": "Natural jute dining rug", "detail": "IKEA LOHALS · 133 × 195 cm", "price": "฿2,990", "reason": "A quiet natural-fibre rug grounds the dining zone without competing with vintage pattern." },
-        { "name": "Vintage brass floor fan", "detail": "BUNGALOW ISTANBUL · 12-inch floor fan", "price": "฿7,600", "reason": "The antique-gold metal finish gives the room a collected vintage accent." }
-      ],
-      "japandi": [
-        { "name": "Cream UV eyelet curtain", "detail": "HOME LIVING STYLE CURVE UV · 140 × 220 cm", "price": "฿499", "reason": "The soft neutral textile filters light while keeping the room visually quiet." },
-        { "name": "Brown woven chair", "detail": "DECOS SC037 · woven-rattan steel chair", "price": "฿499", "reason": "Its simple natural texture works as a calm, useful seat instead of a decorative excess." },
-        { "name": "Off-white high-pile rug", "detail": "IKEA ÄRENDE · 200 × 300 cm", "price": "฿2,990", "reason": "The low-contrast softness adds warmth without introducing visual noise." },
-        { "name": "Miyazaki walnut sideboard", "detail": "INDEX LIVING MALL MIYAZAKI · 160 × 45 × 80 cm", "price": "฿17,990", "reason": "Its clean, low timber profile provides useful storage with a restrained silhouette." }
-      ],
-      "tropical-brutalism": [
-        { "name": "Cream UV eyelet curtain", "detail": "HOME LIVING STYLE CURVE UV · 140 × 220 cm", "price": "฿499", "reason": "A warm textile layer balances hard surfaces and lets the architecture remain the focus." },
-        { "name": "Brown woven rattan chair", "detail": "DECOS SC037 · woven-rattan steel chair", "price": "฿499", "reason": "The solid dark frame and woven surface add a grounded, tropical texture." },
-        { "name": "Natural jute rug", "detail": "IKEA LOHALS · 133 × 195 cm", "price": "฿2,990", "reason": "Natural fibre softens tile or concrete while keeping the palette earthy and simple." },
-        { "name": "Miyazaki walnut sideboard", "detail": "INDEX LIVING MALL MIYAZAKI · 160 × 45 × 80 cm", "price": "฿17,990", "reason": "Warm wood storage gives the room functional weight beside more architectural materials." }
-      ],
-      "modern-minimalism": [
-        { "name": "Cream UV eyelet curtain", "detail": "HOME LIVING STYLE CURVE UV · 140 × 220 cm", "price": "฿499", "reason": "The soft cream tone and full length keep the window calm while making the room feel more finished." },
-        { "name": "Brown woven chair", "detail": "DECOS SC037 woven-rattan steel chair", "price": "฿499", "reason": "Its warm brown frame and woven texture closely echo the chair marked beside the dining table." },
-        { "name": "Off-white high-pile rug", "detail": "IKEA ÄRENDE · 200 × 300 cm", "price": "฿2,990", "reason": "The soft, low-contrast pile gives the floor warmth while preserving the room’s quiet palette." },
-        { "name": "Miyazaki walnut sideboard", "detail": "INDEX LIVING MALL MIYAZAKI · 160 × 45 × 80 cm", "price": "฿17,990", "reason": "The warm walnut finish and low storage profile closely match the sideboard marked in the room." }
-      ],
-      "tropical-bohemian": [
-        { "name": "Cream UV eyelet curtain", "detail": "HOME LIVING STYLE CURVE UV · 140 × 220 cm", "price": "฿499", "reason": "Its warm, soft drape is a practical match for the curtain layer at the window." },
-        { "name": "PE rattan dining chair", "detail": "SPRING CHOCO · woven PE rattan chair", "price": "฿699", "reason": "The woven rattan finish closely matches the relaxed Bali-style dining chairs shown here." },
-        { "name": "Off-white and red patterned rug", "detail": "IKEA PS 2026 · 170 × 240 cm", "price": "฿7,990", "reason": "The warm red pattern brings the same colourful, collected floor layer to the room." },
-        { "name": "Miyazaki walnut sideboard", "detail": "INDEX LIVING MALL MIYAZAKI · 160 × 45 × 80 cm", "price": "฿17,990", "reason": "The warm timber finish is a close functional match for the storage piece marked on the right." }
-      ]
-    },
-    "rugVariants": {
-      "woven": { "name": "Natural woven jute rug", "detail": "IKEA LOHALS · 133 × 195 cm", "price": "฿2,990", "reason": "The visible woven texture is a closer material match than a soft high-pile rug." },
-      "patterned": { "name": "Off-white and red graphic rug", "detail": "IKEA PS 2026 · 170 × 240 cm", "price": "฿7,990", "reason": "Its warm, visible pattern better matches a rug that reads as decorative rather than plain." },
-      "high-pile": { "name": "Off-white high-pile rug", "detail": "IKEA ÄRENDE · 200 × 300 cm", "price": "฿2,990", "reason": "The deep, soft pile is selected only when the generated rug visibly has that texture." },
-      "green-high-pile": { "name": "Green high-pile rug", "detail": "IKEA TÅGSPÅR · 200 × 300 cm", "price": "฿19,990", "reason": "The deep green pile is a closer visual match for a substantial green rug than an off-white alternative." }
-    },
-    "directions": {
-      "dopamine-decor": [
-        { "name": "Colour-block curtains", "detail": "Use a bright, saturated curtain treatment to make the window wall feel intentional and joyful.", "action": "Explore HomePro" },
-        { "name": "Sculptural dining chairs", "detail": "Add one or two playful chairs with a bold silhouette instead of replacing every piece in the room.", "action": "View at HomePro" },
-        { "name": "Graphic accent rug", "detail": "Anchor the dining area with one colourful rug that brings the palette down to the floor.", "action": "Explore IKEA" },
-        { "name": "Playful storage or decor", "detail": "A vivid cabinet, lamp or decorative object gives the room personality without a renovation.", "action": "View at Index Living Mall" }
-      ],
-      "indochine-vintage": [
-        { "name": "Layered curtain", "detail": "Choose a deeper-toned curtain to add softness and a heritage feel around the window.", "action": "Explore HomePro" },
-        { "name": "Woven chair", "detail": "Bring in teak-toned wood and woven texture through one chair or occasional seat.", "action": "Explore Do Home" },
-        { "name": "Natural dining rug", "detail": "Ground the dining zone with a natural-fibre rug, leaving the patterned pieces for the living area.", "action": "Explore IKEA" },
-        { "name": "Vintage lighting or object", "detail": "Add one aged brass, ceramic or vintage statement piece to make the room feel collected.", "action": "View at HomePro" }
-      ],
-      "japandi": [
-        { "name": "Soft linen curtain", "detail": "Use a warm neutral textile to soften light without adding visual noise.", "action": "Explore HomePro" },
-        { "name": "Simple timber chair", "detail": "Choose a low-key wood-and-natural-fibre seat with a calm, useful profile.", "action": "View at DoHome" },
-        { "name": "Natural woven rug", "detail": "Add a warm, quiet rug with texture instead of pattern.", "action": "Explore IKEA" },
-        { "name": "Ceramic or paper-like lamp", "detail": "Finish with one sculptural but restrained light or ceramic object.", "action": "View at Index Living Mall" }
-      ],
-      "tropical-brutalism": [
-        { "name": "Textured window layer", "detail": "Balance hard surfaces with a natural woven or earth-toned textile around the window.", "action": "Explore HomePro" },
-        { "name": "Solid timber seating", "detail": "Introduce a simple, weighty chair or bench in dark timber or a woven material.", "action": "View at DoHome" },
-        { "name": "Earthy floor layer", "detail": "Use a rug in a grounded natural tone to soften concrete, tile or stone.", "action": "Explore IKEA" },
-        { "name": "Sculptural planter or lamp", "detail": "Use one ceramic planter or warm lamp to bring life to the architectural surfaces.", "action": "View at Index Living Mall" }
-      ],
-      "modern-minimalism": [
-        { "name": "Warm textile layer", "detail": "Use a soft neutral textile to make the room feel refined rather than stark.", "action": "Explore HomePro" },
-        { "name": "Warm-toned chair", "detail": "A single warm-toned chair adds texture and makes the dining area feel more considered.", "action": "View at DoHome" },
-        { "name": "Quiet neutral rug", "detail": "Choose a large, low-contrast rug to add warmth while keeping the floor calm.", "action": "Explore IKEA" },
-        { "name": "Warm walnut sideboard", "detail": "A compact wood sideboard adds useful storage and grounds the room with the warm timber tone shown here.", "action": "View at Index Living Mall" }
-      ],
-      "tropical-bohemian": [
-        { "name": "Cream UV eyelet curtain", "detail": "A warm curtain layer softens the window while keeping the Bali-inspired room easy and light.", "action": "View at HomePro" },
-        { "name": "PE rattan dining chair", "detail": "Add one woven rattan seat for a relaxed, collected feel without replacing the whole dining set.", "action": "View at HomePro" },
-        { "name": "Off-white and red patterned rug", "detail": "Layer one warm patterned rug to bring colour and a little Arabian-inspired richness to the floor.", "action": "View at IKEA" },
-        { "name": "Miyazaki walnut sideboard", "detail": "A low, warm timber storage piece grounds the right-hand side of the room without a renovation.", "action": "View at Index Living Mall" }
-      ]
-    }
-  },
-  "demo": {
-    "eyebrow": "Shop the room · prototype",
-    "title": "An Indochine update, without rebuilding the room.",
-    "lead": "This is a directional after-image. Select a numbered detail to see a similar item from a local retailer.",
-    "imageAlt": "A warm Indochine vintage living and dining room with teak, rattan, patterned rugs and tropical plants.",
-    "itemLabel": "Closest catalogue match",
-    "ideaLabel": "Idea for this corner",
-    "vendorLabel": "Available from",
-    "availability": "Price and availability can change by location.",
-    "openVendor": "View at {vendor}",
-    "directional": "The result image is for the mood and placement. A catalogue match is a comparable product, not a claim that it is the exact object generated in the image.",
-    "hotspots": [
-      { "name": "Green curtain", "detail": "MALINE UV eyelet curtain · 140 × 160 cm", "price": "฿699", "position": "Adds the moss-green contrast that makes the room feel more layered." },
-      { "name": "Vintage brass floor fan", "detail": "BUNGALOW ISTANBUL · 12-inch floor fan in antique gold and matte black", "price": "฿7,600", "position": "A close match for the brass-and-black floor fan shown beside the sofa." },
-      { "name": "Woven rattan dining chair", "detail": "DECOS SC037 brown woven-rattan steel chair", "price": "฿499", "position": "A DoHome option with the same dark brown tone and woven texture as the dining chair shown here, although its frame is steel rather than timber." },
-      { "name": "Natural jute dining rug", "detail": "IKEA LOHALS flatwoven natural jute rug · 133 × 195 cm", "price": "฿2,990", "position": "A close material and format match for the natural woven rug under the dining table; its plain weave keeps the room warm without competing with the patterned living-room rug." }
-    ]
+    "title": "Explore this room.",
+    "lead": "Position the square lens over an object, resize it if needed, then search that area.",
+    "imageAlt": "Room preview with a square selection frame.",
+    "lensLabel": "Show square frame",
+    "lensActive": "Square frame on",
+    "lensInstruction": "Move the square frame over any area of the room.",
+    "scanRoom": "Scan Room",
+    "scanning": "Scanning room…",
+    "scanHint": "Scan the image to find furniture and decor.",
+    "scanResultCount": "Found {n} furniture items · tap a box to see matches.",
+    "scanError": "We could not scan this room. Please try again.",
+    "viewProducts": "view matching products",
+    "matchEyebrow": "Curated matches",
+    "confidence": "Detection confidence",
+    "closeProducts": "Close product matches",
+    "visitVendor": "Visit {vendor}",
+    "noMatches": "There are no catalog suggestions for this item yet.",
+    "mockCatalogNote": "Demo suggestions only. Prices and product availability have not been verified.",
+    "searchThisArea": "Search This Area",
+    "lensName": "Drag to frame an object",
+    "resizeLens": "Resize square lens"
   },
   "footer": {
     "consult": "Want a plan for the whole place?",

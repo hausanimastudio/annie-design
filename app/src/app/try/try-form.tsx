@@ -6,7 +6,7 @@ import type en from "@/messages/en.json";
 
 type Strings = (typeof en)["try"];
 type Props = { strings: Strings; styles: { id: string; name: string }[] };
-type GeneratedResult = { dataUrl: string; hotspots?: unknown[] };
+type GeneratedResult = { dataUrl: string };
 
 export default function TryForm({ strings: t, styles }: Props) {
   const router = useRouter();
@@ -42,7 +42,7 @@ export default function TryForm({ strings: t, styles }: Props) {
         setError(json?.message ? `${t.errorGeneric} ${json.message}` : t.errorGeneric);
       } else {
         const json = (await res.json()) as GeneratedResult;
-        setResult({ dataUrl: json.dataUrl, hotspots: json.hotspots ?? [] });
+        setResult({ dataUrl: json.dataUrl });
       }
     } catch {
       setError(t.errorGeneric);
