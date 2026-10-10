@@ -1,6 +1,23 @@
 import { NextResponse } from "next/server";
+import { createHash } from "node:crypto";
 import sharp from "sharp";
-import { findMatchingProducts } from "./mockCatalog";
+
+interface SearchProduct {
+  title: string;
+  price: string;
+  imageUrl: string;
+  shopLink: string;
+  vendor: string;
+}
+
+interface CacheEntry {
+  products: SearchProduct[];
+  timestamp: number;
+}
+
+const searchCache = new Map<string, CacheEntry>();
+const MAX_CACHE_ENTRIES = 300;
+const CACHE_TTL_MS = 2 * 60 * 60 * 1000;
 
 export const runtime = "nodejs";
 
@@ -139,6 +156,177 @@ async function prepareImage(imageUrl: string, requestedBounds: CoordinateBounds)
   };
 }
 
+function record(value: unknown): Record<string, unknown> | null {
+  return value && typeof value === "object" && !Array.isArray(value)
+    ? value as Record<string, unknown>
+    : null;
+}
+
+function normalizeSerpProducts(value: unknown, limit: number): SearchProduct[] {
+  if (!Array.isArray(value)) return [];
+  const products: SearchProduct[] = [];
+  const seen = new Set<string>();
+
+  for (const result of value) {
+    const item = record(result);
+    if (!item) continue;
+    const title = typeof item.title === "string" ? item.title.trim() : "";
+    const shopLink = typeof item.link === "string" ? item.link.trim() : "";
+    const imageUrl = typeof item.thumbnail === "string" ? item.thumbnail.trim() : "";
+    if (!title || !shopLink) continue;
+
+    const identity = shopLink || title;
+    if (seen.has(identity)) continue;
+    seen.add(identity);
+
+    const rawPrice = item.price;
+    const priceRecord = record(rawPrice);
+    const price = typeof rawPrice === "string"
+      ? rawPrice
+      : typeof priceRecord?.value === "string"
+        ? priceRecord.value
+        : typeof priceRecord?.extracted_value === "number"
+          ? String(priceRecord.extracted_value)
+          : "See store for price";
+    const vendor = typeof item.source === "string" && item.source.trim()
+      ? item.source.trim()
+      : (() => {
+          try {
+            return new URL(shopLink).hostname.replace(/^www\./, "");
+          } catch {
+            return "Store";
+          }
+        })();
+
+    products.push({ title, price, imageUrl, shopLink, vendor });
+    if (products.length >= limit) break;
+  }
+
+  return products;
+}
+
+async function serpApiJson(url: URL, init?: RequestInit): Promise<Record<string, unknown>> {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15_000);
+  try {
+    const response = await fetch(url, { ...init, signal: controller.signal });
+    if (!response.ok) throw new Error(`SerpAPI returned HTTP ${response.status}.`);
+    const data = record(await response.json());
+    if (!data) throw new Error("SerpAPI returned an invalid response.");
+    if (typeof data.error === "string") throw new Error(data.error);
+    return data;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+async function cropDetectedObject(dataUrl: string, bounds: CoordinateBounds): Promise<Buffer> {
+  const match = /^data:image\/jpeg;base64,([A-Za-z0-9+/]+={0,2})$/i.exec(dataUrl);
+  if (!match) throw new Error("Could not read the prepared crop image.");
+  const imageBuffer = Buffer.from(match[1], "base64");
+  const metadata = await sharp(imageBuffer, { limitInputPixels: MAX_PIXELS }).metadata();
+  if (!metadata.width || !metadata.height) throw new Error("Prepared crop has no image dimensions.");
+
+  const left = Math.min(metadata.width - 1, Math.floor((bounds.xmin / 100) * metadata.width));
+  const top = Math.min(metadata.height - 1, Math.floor((bounds.ymin / 100) * metadata.height));
+  const right = Math.max(left + 1, Math.min(metadata.width, Math.ceil((bounds.xmax / 100) * metadata.width)));
+  const bottom = Math.max(top + 1, Math.min(metadata.height, Math.ceil((bounds.ymax / 100) * metadata.height)));
+
+  return sharp(imageBuffer, { limitInputPixels: MAX_PIXELS })
+    .extract({ left, top, width: right - left, height: bottom - top })
+    .resize({ width: 800, height: 800, fit: "inside", withoutEnlargement: true })
+    .jpeg({ quality: 88 })
+    .toBuffer();
+}
+
+async function uploadCrop(cropBuffer: Buffer, apiKey: string): Promise<string> {
+  const formData = new FormData();
+  const imageBytes = Uint8Array.from(cropBuffer);
+  formData.append("image", new Blob([imageBytes.buffer as ArrayBuffer], { type: "image/jpeg" }), "crop.jpg");
+
+  const uploadUrl = new URL("https://serpapi.com/image");
+  uploadUrl.searchParams.set("api_key", apiKey);
+  const data = await serpApiJson(uploadUrl, { method: "POST", body: formData });
+  if (typeof data.image_id !== "string" || !data.image_id) throw new Error("SerpAPI image upload did not return an image_id.");
+  return data.image_id;
+}
+
+async function querySerpApi(engine: string, query: string, apiKey: string, imageId?: string): Promise<Record<string, unknown>> {
+  const searchUrl = new URL("https://serpapi.com/search");
+  searchUrl.searchParams.set("engine", engine);
+  searchUrl.searchParams.set("q", query);
+  searchUrl.searchParams.set("api_key", apiKey);
+  if (imageId) searchUrl.searchParams.set("image_id", imageId);
+  return serpApiJson(searchUrl);
+}
+
+async function searchDetectedItem(
+  dataUrl: string,
+  item: VisionItem,
+  boxPercent: CoordinateBounds,
+  apiKey: string | undefined,
+): Promise<SearchProduct[]> {
+  const label = item.label.trim().toLowerCase();
+  const cropBuffer = await cropDetectedObject(dataUrl, item.box);
+  const cropHash = createHash("sha256").update(cropBuffer).digest("hex").slice(0, 16);
+  const cacheKey = `${label}_${cropHash}_${boxPercent.xmin}_${boxPercent.ymin}_${boxPercent.xmax}_${boxPercent.ymax}`;
+
+  if (searchCache.has(cacheKey)) {
+    const entry = searchCache.get(cacheKey);
+    if (entry && Date.now() - entry.timestamp < CACHE_TTL_MS) {
+      console.log(`[Cache Hit] Reusing stored results for ${label} (Key: ${cacheKey})`);
+      return entry.products;
+    }
+    searchCache.delete(cacheKey);
+  }
+
+  const cacheProducts = (products: SearchProduct[]) => {
+    if (products.length > 0) {
+      if (searchCache.size >= MAX_CACHE_ENTRIES) {
+        const oldestKey = searchCache.keys().next().value;
+        if (oldestKey) searchCache.delete(oldestKey);
+      }
+      searchCache.set(cacheKey, { products, timestamp: Date.now() });
+    }
+    return products;
+  };
+
+  let lensProducts: SearchProduct[] = [];
+
+  if (apiKey) {
+    try {
+      const imageId = await uploadCrop(cropBuffer, apiKey);
+      const lensData = await querySerpApi("google_lens", label, apiKey, imageId);
+      lensProducts = [
+        ...normalizeSerpProducts(lensData.product_results, 4),
+        ...normalizeSerpProducts(lensData.visual_matches, 4),
+      ].filter((product, index, products) =>
+        products.findIndex((candidate) => candidate.shopLink === product.shopLink) === index,
+      ).slice(0, 4);
+    } catch (error) {
+      console.error(`[Lens Search] Failed for ${label}:`, error instanceof Error ? error.message : error);
+    }
+  } else {
+    console.error("[Lens Search] SERPAPI_API_KEY is not configured.");
+  }
+
+  console.log(`[Lens Search] Found ${lensProducts.length} products for ${label}`);
+  if (lensProducts.length > 0) return cacheProducts(lensProducts);
+
+  let shoppingProducts: SearchProduct[] = [];
+  if (apiKey) {
+    try {
+      const shoppingData = await querySerpApi("google_shopping", label, apiKey);
+      shoppingProducts = normalizeSerpProducts(shoppingData.shopping_results, 3);
+    } catch (error) {
+      console.error(`[Shopping Fallback] Failed for ${label}:`, error instanceof Error ? error.message : error);
+    }
+  }
+
+  console.log(`[Shopping Fallback] Found ${shoppingProducts.length} products for ${label}`);
+  return cacheProducts(shoppingProducts);
+}
+
 function parseVisionItems(value: unknown): VisionItem[] | null {
   if (!value || typeof value !== "object" || Array.isArray(value)) return null;
   const items = (value as Record<string, unknown>).items;
@@ -259,24 +447,34 @@ export async function POST(request: Request) {
   const items = parseVisionItems(modelOutput);
   if (!items) return jsonError("openrouter_unexpected_output", 502, "OpenRouter returned an unexpected detection format.");
 
-  const detectedItems = items
+  const serpApiKey = process.env.SERPAPI_API_KEY;
+  const detectedItems = await Promise.all(items
     .filter((item) => DETECTABLE_LABELS.has(item.label.trim().toLowerCase()) && item.confidence >= MIN_CONFIDENCE)
-    .map((item) => {
+    .map(async (item) => {
       const toFullImagePercent = (coordinate: number, cropStart: number, cropExtent: number, fullExtent: number) =>
         Math.max(0, Math.min(100, ((cropStart + (coordinate / 100) * cropExtent) / fullExtent) * 100));
       const label = item.label.trim().toLowerCase();
-      return {
+      const boxPercent = {
+        xmin: toFullImagePercent(item.box.xmin, image.crop.xmin, image.crop.xmax - image.crop.xmin, 100),
+        ymin: toFullImagePercent(item.box.ymin, image.crop.ymin, image.crop.ymax - image.crop.ymin, 100),
+        xmax: toFullImagePercent(item.box.xmax, image.crop.xmin, image.crop.xmax - image.crop.xmin, 100),
+        ymax: toFullImagePercent(item.box.ymax, image.crop.ymin, image.crop.ymax - image.crop.ymin, 100),
+      };
+      const detectedItem = {
         label,
         score: item.confidence,
-        boxPercent: {
-          xmin: toFullImagePercent(item.box.xmin, image.crop.xmin, image.crop.xmax - image.crop.xmin, 100),
-          ymin: toFullImagePercent(item.box.ymin, image.crop.ymin, image.crop.ymax - image.crop.ymin, 100),
-          xmax: toFullImagePercent(item.box.xmax, image.crop.xmin, image.crop.xmax - image.crop.xmin, 100),
-          ymax: toFullImagePercent(item.box.ymax, image.crop.ymin, image.crop.ymax - image.crop.ymin, 100),
-        },
-        products: findMatchingProducts(label),
+        boxPercent,
       };
-    });
+      const products = await searchDetectedItem(image.dataUrl, item, boxPercent, serpApiKey).catch((error) => {
+        console.error(`[Detect Search] Could not search for ${label}:`, error instanceof Error ? error.message : error);
+        return [];
+      });
+
+      return {
+        ...detectedItem,
+        products,
+      };
+    }));
 
   return NextResponse.json({ detectedItems });
 }

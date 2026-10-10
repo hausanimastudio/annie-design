@@ -52,6 +52,26 @@ function normalizeItem(value: unknown): DetectedItem | null {
   };
 }
 
+function ProductThumbnail({ src }: { src: string }) {
+  const [failed, setFailed] = useState(false);
+  return (
+    <div className="relative aspect-square w-24 shrink-0 overflow-hidden rounded-xl bg-zinc-50">
+      {src && !failed ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={src} alt="" loading="lazy" onError={() => setFailed(true)} className="absolute inset-0 h-full w-full object-cover" />
+      ) : (
+        <div aria-hidden="true" className="absolute inset-0 grid place-items-center text-zinc-300">
+          <svg viewBox="0 0 24 24" fill="none" className="h-8 w-8" stroke="currentColor" strokeWidth="1.4">
+            <rect x="3.5" y="4.5" width="17" height="15" rx="2" />
+            <circle cx="9" cy="10" r="1.5" />
+            <path d="m5 17 5-4 3 2 2-2 4 4" />
+          </svg>
+        </div>
+      )}
+    </div>
+  );
+}
+
 async function makeRequestImageUrl(imageUrl: string): Promise<string> {
   if (imageUrl.startsWith("data:image/")) return imageUrl;
   const url = new URL(imageUrl, window.location.href);
@@ -360,13 +380,10 @@ function LensOverlaySession({ generatedImageUrl, strings: t }: { generatedImageU
             </div>
             {selected.products.length > 0 ? (
               <ul className="space-y-3">
-                {selected.products.map((product) => (
-                  <li key={`${product.vendor}-${product.title}`} className="overflow-hidden rounded-2xl border border-zinc-100 bg-white transition-all hover:-translate-y-0.5 hover:shadow-md">
+                {selected.products.map((product, index) => (
+                  <li key={`${product.shopLink || product.title}-${product.vendor}-${index}`} className="overflow-hidden rounded-2xl border border-zinc-100 bg-white transition-all hover:-translate-y-0.5 hover:shadow-md">
                     <div className="flex gap-4 p-3">
-                      <div className="relative aspect-square w-24 shrink-0 overflow-hidden rounded-xl bg-zinc-50">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={product.imageUrl} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
-                      </div>
+                      <ProductThumbnail src={product.imageUrl} />
                       <div className="flex min-w-0 flex-1 flex-col justify-center">
                         <p className="text-[10px] font-bold uppercase tracking-widest text-zinc-400">{product.vendor}</p>
                         <h3 className="mt-1 line-clamp-2 text-sm font-semibold leading-snug text-ink">{product.title}</h3>
