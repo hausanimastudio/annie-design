@@ -102,6 +102,8 @@ const HANDLE_SIGNS: Record<Corner, { x: number; y: number }> = {
 function LensOverlaySession({ generatedImageUrl, strings: t }: { generatedImageUrl: string; strings: ShopStrings }) {
   const stageRef = useRef<HTMLDivElement>(null);
   const interactionRef = useRef<Interaction | null>(null);
+  const currentRequestIdRef = useRef(0);
+  const isScanningRef = useRef(false);
   const [stageSize, setStageSize] = useState<StageSize>({ width: 0, height: 0 });
   const [lens, setLens] = useState<LensState>({ centerX: 0.50, centerY: 0.52, sizeFraction: 0.42 });
   const [items, setItems] = useState<DetectedItem[]>([]);
@@ -212,7 +214,11 @@ function LensOverlaySession({ generatedImageUrl, strings: t }: { generatedImageU
   }
 
   async function searchThisArea() {
+    if (isScanning) return;
+    if (isScanningRef.current) return;
     if (!stageRef.current || !lensSize) return;
+    isScanningRef.current = true;
+    const requestId = ++currentRequestIdRef.current;
     const bounds = stageRef.current.getBoundingClientRect();
     const left = Math.max(0, lens.centerX * bounds.width - lensSize / 2);
     const top = Math.max(0, lens.centerY * bounds.height - lensSize / 2);
@@ -262,11 +268,16 @@ function LensOverlaySession({ generatedImageUrl, strings: t }: { generatedImageU
         );
         if (!isDuplicate) uniqueItems.push(item);
       }
-      setItems(uniqueItems);
+      if (requestId === currentRequestIdRef.current) setItems(uniqueItems);
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : t.scanError);
+      if (requestId === currentRequestIdRef.current) {
+        setError(caught instanceof Error ? caught.message : t.scanError);
+      }
     } finally {
-      setIsScanning(false);
+      if (requestId === currentRequestIdRef.current) {
+        isScanningRef.current = false;
+        setIsScanning(false);
+      }
     }
   }
 

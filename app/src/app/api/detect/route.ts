@@ -11,7 +11,7 @@ interface SearchProduct {
 }
 
 interface CacheEntry {
-  products: SearchProduct[];
+  results: DetectedItemResult[];
   timestamp: number;
 }
 
@@ -78,6 +78,13 @@ interface VisionItem {
   label: string;
   confidence: number;
   box: CoordinateBounds;
+}
+
+interface DetectedItemResult {
+  label: string;
+  score: number;
+  boxPercent: CoordinateBounds;
+  products: SearchProduct[];
 }
 
 interface PreparedImage {
@@ -263,34 +270,10 @@ async function querySerpApi(engine: string, query: string, apiKey: string, image
 async function searchDetectedItem(
   dataUrl: string,
   item: VisionItem,
-  boxPercent: CoordinateBounds,
   apiKey: string | undefined,
 ): Promise<SearchProduct[]> {
-  const label = item.label.trim().toLowerCase();
+  const label = item.label.toLowerCase().trim();
   const cropBuffer = await cropDetectedObject(dataUrl, item.box);
-  const cropHash = createHash("sha256").update(cropBuffer).digest("hex").slice(0, 16);
-  const cacheKey = `${label}_${cropHash}_${boxPercent.xmin}_${boxPercent.ymin}_${boxPercent.xmax}_${boxPercent.ymax}`;
-
-  if (searchCache.has(cacheKey)) {
-    const entry = searchCache.get(cacheKey);
-    if (entry && Date.now() - entry.timestamp < CACHE_TTL_MS) {
-      console.log(`[Cache Hit] Reusing stored results for ${label} (Key: ${cacheKey})`);
-      return entry.products;
-    }
-    searchCache.delete(cacheKey);
-  }
-
-  const cacheProducts = (products: SearchProduct[]) => {
-    if (products.length > 0) {
-      if (searchCache.size >= MAX_CACHE_ENTRIES) {
-        const oldestKey = searchCache.keys().next().value;
-        if (oldestKey) searchCache.delete(oldestKey);
-      }
-      searchCache.set(cacheKey, { products, timestamp: Date.now() });
-    }
-    return products;
-  };
-
   let lensProducts: SearchProduct[] = [];
 
   if (apiKey) {
@@ -311,7 +294,7 @@ async function searchDetectedItem(
   }
 
   console.log(`[Lens Search] Found ${lensProducts.length} products for ${label}`);
-  if (lensProducts.length > 0) return cacheProducts(lensProducts);
+  if (lensProducts.length > 0) return lensProducts;
 
   let shoppingProducts: SearchProduct[] = [];
   if (apiKey) {
@@ -324,7 +307,7 @@ async function searchDetectedItem(
   }
 
   console.log(`[Shopping Fallback] Found ${shoppingProducts.length} products for ${label}`);
-  return cacheProducts(shoppingProducts);
+  return shoppingProducts;
 }
 
 function parseVisionItems(value: unknown): VisionItem[] | null {
@@ -372,9 +355,41 @@ export async function POST(request: Request) {
     return jsonError("invalid_bounds", 400, "bounds must be percentages from 0 to 100 with positive width and height.");
   }
 
+  const requestBounds = (input.bounds as CoordinateBounds | undefined) ?? { xmin: 0, ymin: 0, xmax: 100, ymax: 100 };
+  const bounds: CoordinateBounds = {
+    xmin: Math.round(requestBounds.xmin),
+    ymin: Math.round(requestBounds.ymin),
+    xmax: Math.round(requestBounds.xmax),
+    ymax: Math.round(requestBounds.ymax),
+  };
+  if (!validBounds(bounds)) {
+    return jsonError("invalid_bounds", 400, "bounds must span at least one whole percentage point after snapping.");
+  }
+  const { xmin, ymin, xmax, ymax } = bounds;
+  const imageIdentifierInput = [input.imageId, input.imageUrl, input.image].find(
+    (value): value is string => typeof value === "string" && value.trim().length > 0,
+  );
+  const imageIdentifier = imageIdentifierInput
+    ? createHash("sha256").update(imageIdentifierInput.trim()).digest("hex")
+    : "default";
+  const cacheKey = `lens_${imageIdentifier}_${xmin}_${ymin}_${xmax}_${ymax}`;
+
+  if (searchCache.has(cacheKey)) {
+    const entry = searchCache.get(cacheKey);
+    if (entry && Date.now() - entry.timestamp < CACHE_TTL_MS) {
+      console.log(`[Cache Hit] Reusing stored results for lens area (Key: ${cacheKey}, Cache size: ${searchCache.size})`);
+      return NextResponse.json({ detectedItems: entry.results });
+    }
+    searchCache.delete(cacheKey);
+  }
+
+  console.log(`[Cache Miss] Detecting lens area (Key: ${cacheKey}, Cache size: ${searchCache.size})`, {
+    rawBounds: requestBounds,
+    snappedBounds: { xmin, ymin, xmax, ymax },
+  });
+
   const apiKey = process.env.OPENROUTER_API_KEY;
   if (!apiKey) return jsonError("openrouter_not_configured", 503, "Set OPENROUTER_API_KEY on the server to enable furniture detection.");
-  const bounds = (input.bounds as CoordinateBounds | undefined) ?? { xmin: 0, ymin: 0, xmax: 100, ymax: 100 };
 
   let image: PreparedImage;
   try {
@@ -465,7 +480,7 @@ export async function POST(request: Request) {
         score: item.confidence,
         boxPercent,
       };
-      const products = await searchDetectedItem(image.dataUrl, item, boxPercent, serpApiKey).catch((error) => {
+      const products = await searchDetectedItem(image.dataUrl, item, serpApiKey).catch((error) => {
         console.error(`[Detect Search] Could not search for ${label}:`, error instanceof Error ? error.message : error);
         return [];
       });
@@ -475,6 +490,13 @@ export async function POST(request: Request) {
         products,
       };
     }));
+
+  if (searchCache.size >= MAX_CACHE_ENTRIES) {
+    const oldestKey = searchCache.keys().next().value;
+    if (oldestKey) searchCache.delete(oldestKey);
+  }
+  searchCache.set(cacheKey, { results: detectedItems, timestamp: Date.now() });
+  console.log(`[Cache Store] Stored lens-area results (Key: ${cacheKey}, Cache size: ${searchCache.size})`);
 
   return NextResponse.json({ detectedItems });
 }
