@@ -13,7 +13,7 @@ export type GenerateInput = {
   imageDataUrl: string; // data:image/jpeg;base64,...
   prompt: string;
   model?: string;
-  aspectRatio?: string; // "4:3"
+  aspectRatio?: string;
 };
 
 export type GenerateResult = {
@@ -54,7 +54,7 @@ export async function generateImage(input: GenerateInput): Promise<GenerateResul
       n: 1,
       // Seedream 4.5 needs at least 3,686,400 output pixels for this route.
       resolution: "2K",
-      aspect_ratio: input.aspectRatio ?? "4:3",
+      aspect_ratio: "auto",
       input_references: [{ type: "image_url", image_url: { url: input.imageDataUrl } }],
     }),
     signal: AbortSignal.timeout(180_000),
