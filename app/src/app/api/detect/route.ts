@@ -62,16 +62,11 @@ const DETECTABLE_LABELS = new Set([
   "wood grain", "brass accent", "chrome", "boucle fabric", "velvet", "linen", "leather"
 ]);
 /** Bounds are percentages (0–100) of the displayed image. */
-export interface CoordinateBounds {
+interface CoordinateBounds {
   xmin: number;
   ymin: number;
   xmax: number;
   ymax: number;
-}
-
-export interface DetectRequestBody {
-  imageUrl: string;
-  bounds?: CoordinateBounds;
 }
 
 interface VisionItem {
@@ -89,8 +84,6 @@ interface DetectedItemResult {
 
 interface PreparedImage {
   dataUrl: string;
-  width: number;
-  height: number;
   crop: CoordinateBounds;
 }
 
@@ -152,8 +145,6 @@ async function prepareImage(imageUrl: string, requestedBounds: CoordinateBounds)
 
   return {
     dataUrl: `data:image/jpeg;base64,${cropBuffer.toString("base64")}`,
-    width,
-    height,
     crop: {
       xmin: (left / width) * 100,
       ymin: (top / height) * 100,
@@ -214,7 +205,7 @@ function normalizeSerpProducts(value: unknown, limit: number): SearchProduct[] {
 
 async function serpApiJson(url: URL, init?: RequestInit): Promise<Record<string, unknown>> {
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 15_000);
+  const timeout = setTimeout(() => controller.abort(), 25_000);
   try {
     const response = await fetch(url, { ...init, signal: controller.signal });
     if (!response.ok) throw new Error(`SerpAPI returned HTTP ${response.status}.`);
@@ -258,12 +249,60 @@ async function uploadCrop(cropBuffer: Buffer, apiKey: string): Promise<string> {
   return data.image_id;
 }
 
-async function querySerpApi(engine: string, query: string, apiKey: string, imageId?: string): Promise<Record<string, unknown>> {
+type SerpApiEngine = "google_lens" | "google_shopping";
+type SearchRegion = "nl" | "th" | "us";
+
+const ENABLE_THAI_SEARCH = false;
+const ENABLE_NL_SEARCH = true;
+
+const REGION_SEARCH_PARAMS: Record<SearchRegion, Record<SerpApiEngine, Record<string, string>>> = {
+  nl: {
+    google_lens: { country: "nl" },
+    google_shopping: {
+      google_domain: "google.nl",
+      gl: "nl",
+      location: "Netherlands",
+      hl: "en",
+    },
+  },
+  th: {
+    google_lens: { country: "th" },
+    google_shopping: {
+      google_domain: "google.co.th",
+      gl: "th",
+      location: "Thailand",
+      hl: "th",
+    },
+  },
+  us: {
+    google_lens: { country: "us", google_domain: "google.com", gl: "us" },
+    google_shopping: { country: "us", google_domain: "google.com", gl: "us" },
+  },
+};
+
+function activeSearchRegion(): SearchRegion {
+  if (ENABLE_NL_SEARCH) return "nl";
+  if (ENABLE_THAI_SEARCH) return "th";
+  return "us";
+}
+
+async function querySerpApi(
+  engine: SerpApiEngine,
+  query: string,
+  apiKey: string,
+  imageId?: string,
+): Promise<Record<string, unknown>> {
   const searchUrl = new URL("https://serpapi.com/search");
   searchUrl.searchParams.set("engine", engine);
   searchUrl.searchParams.set("q", query);
   searchUrl.searchParams.set("api_key", apiKey);
   if (imageId) searchUrl.searchParams.set("image_id", imageId);
+
+  const regionParams = REGION_SEARCH_PARAMS[activeSearchRegion()][engine];
+  for (const [key, value] of Object.entries(regionParams)) {
+    searchUrl.searchParams.set(key, value);
+  }
+
   return serpApiJson(searchUrl);
 }
 
@@ -289,11 +328,8 @@ async function searchDetectedItem(
     } catch (error) {
       console.error(`[Lens Search] Failed for ${label}:`, error instanceof Error ? error.message : error);
     }
-  } else {
-    console.error("[Lens Search] SERPAPI_API_KEY is not configured.");
   }
 
-  console.log(`[Lens Search] Found ${lensProducts.length} products for ${label}`);
   if (lensProducts.length > 0) return lensProducts;
 
   let shoppingProducts: SearchProduct[] = [];
@@ -306,7 +342,6 @@ async function searchDetectedItem(
     }
   }
 
-  console.log(`[Shopping Fallback] Found ${shoppingProducts.length} products for ${label}`);
   return shoppingProducts;
 }
 
@@ -377,16 +412,10 @@ export async function POST(request: Request) {
   if (searchCache.has(cacheKey)) {
     const entry = searchCache.get(cacheKey);
     if (entry && Date.now() - entry.timestamp < CACHE_TTL_MS) {
-      console.log(`[Cache Hit] Reusing stored results for lens area (Key: ${cacheKey}, Cache size: ${searchCache.size})`);
       return NextResponse.json({ detectedItems: entry.results });
     }
     searchCache.delete(cacheKey);
   }
-
-  console.log(`[Cache Miss] Detecting lens area (Key: ${cacheKey}, Cache size: ${searchCache.size})`, {
-    rawBounds: requestBounds,
-    snappedBounds: { xmin, ymin, xmax, ymax },
-  });
 
   const apiKey = process.env.OPENROUTER_API_KEY;
   if (!apiKey) return jsonError("openrouter_not_configured", 503, "Set OPENROUTER_API_KEY on the server to enable furniture detection.");
@@ -463,9 +492,13 @@ export async function POST(request: Request) {
   if (!items) return jsonError("openrouter_unexpected_output", 502, "OpenRouter returned an unexpected detection format.");
 
   const serpApiKey = process.env.SERPAPI_API_KEY;
-  const detectedItems = await Promise.all(items
-    .filter((item) => DETECTABLE_LABELS.has(item.label.trim().toLowerCase()) && item.confidence >= MIN_CONFIDENCE)
-    .map(async (item) => {
+  const searchableItems = items.filter(
+    (item) => DETECTABLE_LABELS.has(item.label.trim().toLowerCase()) && item.confidence >= MIN_CONFIDENCE,
+  );
+  if (!serpApiKey && searchableItems.length > 0) {
+    console.error("[Detect Search] SERPAPI_API_KEY is not configured.");
+  }
+  const detectedItems = await Promise.all(searchableItems.map(async (item) => {
       const toFullImagePercent = (coordinate: number, cropStart: number, cropExtent: number, fullExtent: number) =>
         Math.max(0, Math.min(100, ((cropStart + (coordinate / 100) * cropExtent) / fullExtent) * 100));
       const label = item.label.trim().toLowerCase();
@@ -496,7 +529,6 @@ export async function POST(request: Request) {
     if (oldestKey) searchCache.delete(oldestKey);
   }
   searchCache.set(cacheKey, { results: detectedItems, timestamp: Date.now() });
-  console.log(`[Cache Store] Stored lens-area results (Key: ${cacheKey}, Cache size: ${searchCache.size})`);
 
   return NextResponse.json({ detectedItems });
 }
