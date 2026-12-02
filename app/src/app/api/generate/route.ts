@@ -13,6 +13,13 @@ export async function POST(req: NextRequest) {
   const photo = form.get("photo");
   const styleId = String(form.get("style") ?? "");
   const style = STYLES.find((s) => s.id === styleId);
+  const requestedPrimaryColor = String(form.get("primaryColor") ?? form.get("themeColor") ?? "#B5612F").trim();
+  const requestedAccentColor = String(form.get("accentColor") ?? "#E9C46A").trim();
+  if (!/^#[0-9A-Fa-f]{6}$/.test(requestedPrimaryColor) || !/^#[0-9A-Fa-f]{6}$/.test(requestedAccentColor)) {
+    return Response.json({ error: "bad_theme_color" }, { status: 400 });
+  }
+  const primaryColor = requestedPrimaryColor.toUpperCase();
+  const accentColor = requestedAccentColor.toUpperCase();
   if (!(photo instanceof File) || !style) {
     return Response.json({ error: "bad_request" }, { status: 400 });
   }
@@ -36,7 +43,7 @@ export async function POST(req: NextRequest) {
   }
   const bytes = Buffer.from(await photo.arrayBuffer());
   const dataUrl = `data:${photo.type};base64,${bytes.toString("base64")}`;
-  const prompt = `${KEEP_THE_ROOM} Style: ${style.prompt}`;
+  const prompt = `${KEEP_THE_ROOM} Style: ${style.prompt} Color direction: Primary color ${primaryColor} should be the dominant color on major surfaces and large furnishings, including wall finishes where allowed without changing the room's structure. Accent color ${accentColor} should appear on smaller decor, textiles, and details. Keep both selected colors clearly visible and balanced with the chosen style.`;
 
   try {
     const result = await generateImage({ imageDataUrl: dataUrl, prompt });

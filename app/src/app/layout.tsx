@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Cormorant_Garamond, Instrument_Sans, Noto_Sans_Thai } from "next/font/google";
 import "./globals.css";
-import { getLocale, getMessages, otherLocale } from "@/lib/i18n";
+import { getLocale, getMessages } from "@/lib/i18n";
+import LocaleSwitcher from "./locale-switcher";
 
 // Placeholder type until the brand exists (T13): the same three faces as the board theme,
 // plus Noto Sans Thai so Thai is set with the same care as English (D24).
@@ -18,7 +19,6 @@ export const metadata: Metadata = {
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const locale = await getLocale();
   const t = getMessages(locale);
-  const other = otherLocale(locale);
   return (
     <html lang={locale} className={`${display.variable} ${sans.variable} ${thai.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-paper text-body">
@@ -28,7 +28,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           </Link>
           <nav className="flex items-center gap-6 text-sm">
             <Link href="/try" className="text-ink hover:text-accent">{t.nav.try}</Link>
-            <a href={`/api/locale?l=${other}`} className="text-muted hover:text-accent">{t.nav.language}</a>
+            <LocaleSwitcher locale={locale} label={t.nav.language} />
           </nav>
         </header>
         <main className="mx-auto w-full max-w-5xl px-6 flex-1">{children}</main>

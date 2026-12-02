@@ -8,14 +8,106 @@ type Strings = (typeof en)["try"];
 type Props = { strings: Strings; styles: { id: string; name: string }[] };
 type GeneratedResult = { dataUrl: string };
 
+const CURATED_PALETTES = [
+  { name: "Warm Sand", hex: "#D9C5B2" },
+  { name: "Sage Green", hex: "#8F9E8B" },
+  { name: "Terracotta", hex: "#E07A5F" },
+  { name: "Slate Charcoal", hex: "#3D4A52" },
+  { name: "Deep Navy", hex: "#1D3557" },
+  { name: "Mustard Gold", hex: "#E9C46A" },
+];
+
+type ColorSelectorProps = {
+  title: string;
+  color: string;
+  inputValue: string;
+  id: string;
+  onColorChange: (color: string) => void;
+  onHexChange: (value: string) => void;
+  onHexBlur: () => void;
+};
+
+function ColorSelector({ title, color, inputValue, id, onColorChange, onHexChange, onHexBlur }: ColorSelectorProps) {
+  return (
+    <fieldset className="grid gap-3">
+      <legend className="text-sm font-medium text-ink">{title}</legend>
+      <p className="text-xs text-muted">Curated Palettes</p>
+      <div className="flex gap-2 overflow-x-auto pb-1">
+        {CURATED_PALETTES.map((palette) => {
+          const isSelected = color === palette.hex;
+          return (
+            <button
+              key={palette.hex}
+              type="button"
+              onClick={() => onColorChange(palette.hex)}
+              aria-label={`Choose ${palette.name} for ${title}, ${palette.hex}`}
+              aria-pressed={isSelected}
+              className={`flex min-w-24 shrink-0 flex-col items-center gap-2 rounded-xl border px-2 py-2.5 text-xs transition ${isSelected ? "border-accent bg-pale/70 text-ink shadow-sm" : "border-line bg-white text-body hover:border-accent/60 hover:bg-pale/30"}`}
+            >
+              <span
+                aria-hidden="true"
+                className="size-7 rounded-full border border-black/10 shadow-inner"
+                style={{ backgroundColor: palette.hex }}
+              />
+              <span className="whitespace-nowrap">{palette.name}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="flex items-center gap-3 rounded-xl border border-line bg-white p-3">
+        <label className="relative size-10 shrink-0 cursor-pointer overflow-hidden rounded-lg border border-black/10 shadow-inner" title={`Choose a custom ${title.toLowerCase()}`}>
+          <span aria-hidden="true" className="absolute inset-0" style={{ backgroundColor: color }} />
+          <input
+            type="color"
+            value={color}
+            onChange={(e) => onColorChange(e.target.value.toUpperCase())}
+            aria-label={`Choose ${title.toLowerCase()}`}
+            className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+          />
+        </label>
+        <label htmlFor={`${id}-hex`} className="grid min-w-0 flex-1 gap-1">
+          <span className="text-xs text-muted">Custom HEX</span>
+          <input
+            id={`${id}-hex`}
+            type="text"
+            value={inputValue}
+            onChange={(e) => onHexChange(e.target.value)}
+            onBlur={onHexBlur}
+            maxLength={7}
+            pattern="^#[0-9A-Fa-f]{6}$"
+            spellCheck={false}
+            aria-label={`${title} HEX code`}
+            className="w-full rounded-md border border-line bg-paper/50 px-2.5 py-1.5 font-mono text-sm uppercase text-ink outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/20"
+          />
+        </label>
+      </div>
+    </fieldset>
+  );
+}
+
 export default function TryForm({ strings: t, styles }: Props) {
   const router = useRouter();
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const [style, setStyle] = useState(styles[0]?.id ?? "");
+  const [primaryColor, setPrimaryColor] = useState("#B5612F");
+  const [primaryColorInput, setPrimaryColorInput] = useState("#B5612F");
+  const [accentColor, setAccentColor] = useState("#E9C46A");
+  const [accentColorInput, setAccentColorInput] = useState("#E9C46A");
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<GeneratedResult | null>(null);
   const [error, setError] = useState<string | null>(null);
+
+  function selectPrimaryColor(color: string) {
+    setPrimaryColor(color);
+    setPrimaryColorInput(color);
+  }
+
+  function selectAccentColor(color: string) {
+    setAccentColor(color);
+    setAccentColorInput(color);
+  }
 
   function onFile(f: File | null) {
     setFile(f);
@@ -33,6 +125,8 @@ export default function TryForm({ strings: t, styles }: Props) {
     const body = new FormData();
     body.append("photo", file);
     body.append("style", style);
+    body.append("primaryColor", primaryColor);
+    body.append("accentColor", accentColor);
     try {
       const res = await fetch("/api/generate", { method: "POST", body });
       if (res.status === 501) {
@@ -88,6 +182,39 @@ export default function TryForm({ strings: t, styles }: Props) {
           ))}
         </div>
       </fieldset>
+
+      <div className="grid gap-5">
+        <ColorSelector
+          title="Primary Color"
+          color={primaryColor}
+          inputValue={primaryColorInput}
+          id="primary-color"
+          onColorChange={selectPrimaryColor}
+          onHexChange={(value) => {
+            const normalized = value.toUpperCase();
+            setPrimaryColorInput(normalized);
+            if (/^#[0-9A-F]{6}$/.test(normalized)) setPrimaryColor(normalized);
+          }}
+          onHexBlur={() => {
+            if (!/^#[0-9A-F]{6}$/.test(primaryColorInput)) setPrimaryColorInput(primaryColor);
+          }}
+        />
+        <ColorSelector
+          title="Accent Color"
+          color={accentColor}
+          inputValue={accentColorInput}
+          id="accent-color"
+          onColorChange={selectAccentColor}
+          onHexChange={(value) => {
+            const normalized = value.toUpperCase();
+            setAccentColorInput(normalized);
+            if (/^#[0-9A-F]{6}$/.test(normalized)) setAccentColor(normalized);
+          }}
+          onHexBlur={() => {
+            if (!/^#[0-9A-F]{6}$/.test(accentColorInput)) setAccentColorInput(accentColor);
+          }}
+        />
+      </div>
 
       <button
         type="submit"
