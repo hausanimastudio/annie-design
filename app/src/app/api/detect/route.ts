@@ -250,7 +250,7 @@ async function uploadCrop(cropBuffer: Buffer, apiKey: string): Promise<string> {
 }
 
 type SerpApiEngine = "google_lens" | "google_shopping";
-type SearchRegion = "nl" | "th" | "us";
+type SearchRegion = "nl" | "th" | "us" | "gb" | "de" | "fr" | "au" | "ca" | "jp" | "sg";
 
 const ENABLE_THAI_SEARCH = false;
 const ENABLE_NL_SEARCH = true;
@@ -278,6 +278,34 @@ const REGION_SEARCH_PARAMS: Record<SearchRegion, Record<SerpApiEngine, Record<st
     google_lens: { country: "us", google_domain: "google.com", gl: "us" },
     google_shopping: { country: "us", google_domain: "google.com", gl: "us" },
   },
+  gb: {
+    google_lens: { country: "gb" },
+    google_shopping: { google_domain: "google.co.uk", gl: "gb", location: "United Kingdom", hl: "en" },
+  },
+  de: {
+    google_lens: { country: "de" },
+    google_shopping: { google_domain: "google.de", gl: "de", location: "Germany", hl: "de" },
+  },
+  fr: {
+    google_lens: { country: "fr" },
+    google_shopping: { google_domain: "google.fr", gl: "fr", location: "France", hl: "fr" },
+  },
+  au: {
+    google_lens: { country: "au" },
+    google_shopping: { google_domain: "google.com.au", gl: "au", location: "Australia", hl: "en" },
+  },
+  ca: {
+    google_lens: { country: "ca" },
+    google_shopping: { google_domain: "google.ca", gl: "ca", location: "Canada", hl: "en" },
+  },
+  jp: {
+    google_lens: { country: "jp" },
+    google_shopping: { google_domain: "google.co.jp", gl: "jp", location: "Japan", hl: "ja" },
+  },
+  sg: {
+    google_lens: { country: "sg" },
+    google_shopping: { google_domain: "google.com.sg", gl: "sg", location: "Singapore", hl: "en" },
+  },
 };
 
 function activeSearchRegion(): SearchRegion {
@@ -286,10 +314,22 @@ function activeSearchRegion(): SearchRegion {
   return "us";
 }
 
+function resolveSearchRegion(request: Request): SearchRegion {
+  const configuredDefault = activeSearchRegion();
+  const fallbackRegion = configuredDefault === "th" ? "nl" : configuredDefault;
+  const countryCode = request.headers.get("x-vercel-ip-country")?.trim().toUpperCase();
+
+  if (!countryCode || !/^[A-Z]{2}$/.test(countryCode) || countryCode === "TH") return fallbackRegion;
+
+  const region = countryCode.toLowerCase() as SearchRegion;
+  return Object.prototype.hasOwnProperty.call(REGION_SEARCH_PARAMS, region) ? region : fallbackRegion;
+}
+
 async function querySerpApi(
   engine: SerpApiEngine,
   query: string,
   apiKey: string,
+  region: SearchRegion,
   imageId?: string,
 ): Promise<Record<string, unknown>> {
   const searchUrl = new URL("https://serpapi.com/search");
@@ -298,7 +338,7 @@ async function querySerpApi(
   searchUrl.searchParams.set("api_key", apiKey);
   if (imageId) searchUrl.searchParams.set("image_id", imageId);
 
-  const regionParams = REGION_SEARCH_PARAMS[activeSearchRegion()][engine];
+  const regionParams = REGION_SEARCH_PARAMS[region][engine];
   for (const [key, value] of Object.entries(regionParams)) {
     searchUrl.searchParams.set(key, value);
   }
@@ -310,6 +350,7 @@ async function searchDetectedItem(
   dataUrl: string,
   item: VisionItem,
   apiKey: string | undefined,
+  region: SearchRegion,
 ): Promise<SearchProduct[]> {
   const label = item.label.toLowerCase().trim();
   const cropBuffer = await cropDetectedObject(dataUrl, item.box);
@@ -318,7 +359,7 @@ async function searchDetectedItem(
   if (apiKey) {
     try {
       const imageId = await uploadCrop(cropBuffer, apiKey);
-      const lensData = await querySerpApi("google_lens", label, apiKey, imageId);
+      const lensData = await querySerpApi("google_lens", label, apiKey, region, imageId);
       lensProducts = [
         ...normalizeSerpProducts(lensData.product_results, 4),
         ...normalizeSerpProducts(lensData.visual_matches, 4),
@@ -335,7 +376,7 @@ async function searchDetectedItem(
   let shoppingProducts: SearchProduct[] = [];
   if (apiKey) {
     try {
-      const shoppingData = await querySerpApi("google_shopping", label, apiKey);
+      const shoppingData = await querySerpApi("google_shopping", label, apiKey, region);
       shoppingProducts = normalizeSerpProducts(shoppingData.shopping_results, 3);
     } catch (error) {
       console.error(`[Shopping Fallback] Failed for ${label}:`, error instanceof Error ? error.message : error);
@@ -407,7 +448,8 @@ export async function POST(request: Request) {
   const imageIdentifier = imageIdentifierInput
     ? createHash("sha256").update(imageIdentifierInput.trim()).digest("hex")
     : "default";
-  const cacheKey = `lens_${imageIdentifier}_${xmin}_${ymin}_${xmax}_${ymax}`;
+  const searchRegion = resolveSearchRegion(request);
+  const cacheKey = `lens_${imageIdentifier}_${xmin}_${ymin}_${xmax}_${ymax}_${searchRegion.toUpperCase()}`;
 
   if (searchCache.has(cacheKey)) {
     const entry = searchCache.get(cacheKey);
@@ -513,7 +555,7 @@ export async function POST(request: Request) {
         score: item.confidence,
         boxPercent,
       };
-      const products = await searchDetectedItem(image.dataUrl, item, serpApiKey).catch((error) => {
+      const products = await searchDetectedItem(image.dataUrl, item, serpApiKey, searchRegion).catch((error) => {
         console.error(`[Detect Search] Could not search for ${label}:`, error instanceof Error ? error.message : error);
         return [];
       });
