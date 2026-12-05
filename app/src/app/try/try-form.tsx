@@ -8,30 +8,31 @@ type Strings = (typeof en)["try"];
 type Props = { strings: Strings; styles: { id: string; name: string }[] };
 type GeneratedResult = { dataUrl: string };
 
-const CURATED_PALETTES = [
-  { name: "Warm Sand", hex: "#D9C5B2" },
-  { name: "Sage Green", hex: "#8F9E8B" },
-  { name: "Terracotta", hex: "#E07A5F" },
-  { name: "Slate Charcoal", hex: "#3D4A52" },
-  { name: "Deep Navy", hex: "#1D3557" },
-  { name: "Mustard Gold", hex: "#E9C46A" },
+const CURATED_PALETTES: { key: keyof Strings["colors"]["paletteNames"]; hex: string }[] = [
+  { key: "warmSand", hex: "#D9C5B2" },
+  { key: "sageGreen", hex: "#8F9E8B" },
+  { key: "terracotta", hex: "#E07A5F" },
+  { key: "slateCharcoal", hex: "#3D4A52" },
+  { key: "deepNavy", hex: "#1D3557" },
+  { key: "mustardGold", hex: "#E9C46A" },
 ];
 
 type ColorSelectorProps = {
   title: string;
   color: string;
   inputValue: string;
+  labels: Strings["colors"];
   id: string;
   onColorChange: (color: string) => void;
   onHexChange: (value: string) => void;
   onHexBlur: () => void;
 };
 
-function ColorSelector({ title, color, inputValue, id, onColorChange, onHexChange, onHexBlur }: ColorSelectorProps) {
+function ColorSelector({ title, color, inputValue, labels, id, onColorChange, onHexChange, onHexBlur }: ColorSelectorProps) {
   return (
     <fieldset className="grid gap-3">
       <legend className="text-sm font-medium text-ink">{title}</legend>
-      <p className="text-xs text-muted">Curated Palettes</p>
+      <p className="text-xs text-muted">{labels.curatedPalettes}</p>
       <div className="flex gap-2 overflow-x-auto pb-1">
         {CURATED_PALETTES.map((palette) => {
           const isSelected = color === palette.hex;
@@ -40,7 +41,7 @@ function ColorSelector({ title, color, inputValue, id, onColorChange, onHexChang
               key={palette.hex}
               type="button"
               onClick={() => onColorChange(palette.hex)}
-              aria-label={`Choose ${palette.name} for ${title}, ${palette.hex}`}
+              aria-label={`${labels.paletteNames[palette.key]} · ${title} · ${palette.hex}`}
               aria-pressed={isSelected}
               className={`flex min-w-24 shrink-0 flex-col items-center gap-2 rounded-xl border px-2 py-2.5 text-xs transition ${isSelected ? "border-accent bg-pale/70 text-ink shadow-sm" : "border-line bg-white text-body hover:border-accent/60 hover:bg-pale/30"}`}
             >
@@ -49,25 +50,25 @@ function ColorSelector({ title, color, inputValue, id, onColorChange, onHexChang
                 className="size-7 rounded-full border border-black/10 shadow-inner"
                 style={{ backgroundColor: palette.hex }}
               />
-              <span className="whitespace-nowrap">{palette.name}</span>
+              <span className="whitespace-nowrap">{labels.paletteNames[palette.key]}</span>
             </button>
           );
         })}
       </div>
 
       <div className="flex items-center gap-3 rounded-xl border border-line bg-white p-3">
-        <label className="relative size-10 shrink-0 cursor-pointer overflow-hidden rounded-lg border border-black/10 shadow-inner" title={`Choose a custom ${title.toLowerCase()}`}>
+        <label className="relative size-10 shrink-0 cursor-pointer overflow-hidden rounded-lg border border-black/10 shadow-inner" title={labels.chooseCustomColor}>
           <span aria-hidden="true" className="absolute inset-0" style={{ backgroundColor: color }} />
           <input
             type="color"
             value={color}
             onChange={(e) => onColorChange(e.target.value.toUpperCase())}
-            aria-label={`Choose ${title.toLowerCase()}`}
+            aria-label={labels.chooseColor}
             className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
           />
         </label>
         <label htmlFor={`${id}-hex`} className="grid min-w-0 flex-1 gap-1">
-          <span className="text-xs text-muted">Custom HEX</span>
+          <span className="text-xs text-muted">{labels.customHex}</span>
           <input
             id={`${id}-hex`}
             type="text"
@@ -77,7 +78,7 @@ function ColorSelector({ title, color, inputValue, id, onColorChange, onHexChang
             maxLength={7}
             pattern="^#[0-9A-Fa-f]{6}$"
             spellCheck={false}
-            aria-label={`${title} HEX code`}
+            aria-label={`${title} ${labels.hexCode}`}
             className="w-full rounded-md border border-line bg-paper/50 px-2.5 py-1.5 font-mono text-sm uppercase text-ink outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/20"
           />
         </label>
@@ -185,9 +186,10 @@ export default function TryForm({ strings: t, styles }: Props) {
 
       <div className="grid gap-5">
         <ColorSelector
-          title="Primary Color"
+          title={t.colors.primary}
           color={primaryColor}
           inputValue={primaryColorInput}
+          labels={t.colors}
           id="primary-color"
           onColorChange={selectPrimaryColor}
           onHexChange={(value) => {
@@ -200,9 +202,10 @@ export default function TryForm({ strings: t, styles }: Props) {
           }}
         />
         <ColorSelector
-          title="Accent Color"
+          title={t.colors.accent}
           color={accentColor}
           inputValue={accentColorInput}
+          labels={t.colors}
           id="accent-color"
           onColorChange={selectAccentColor}
           onHexChange={(value) => {

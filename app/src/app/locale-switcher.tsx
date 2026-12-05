@@ -1,8 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-
-type Locale = "en" | "th";
+import type { Locale } from "@/lib/i18n";
 
 type LocaleSwitcherProps = {
   locale: Locale;
@@ -11,6 +10,9 @@ type LocaleSwitcherProps = {
 
 const OPTIONS: { code: Locale; label: string; nativeLabel: string }[] = [
   { code: "en", label: "English", nativeLabel: "English" },
+  { code: "nl", label: "Dutch", nativeLabel: "Nederlands" },
+  { code: "fr", label: "French", nativeLabel: "Français" },
+  { code: "es", label: "Spanish", nativeLabel: "Español" },
   { code: "th", label: "Thai", nativeLabel: "ไทย" },
 ];
 

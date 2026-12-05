@@ -1,19 +1,18 @@
 {
   "_note": "Draft Thai written 2026-09-14 by Vincent's session for structure only. Annie reviews and rewrites every string (T28). Keys must match en.json exactly.",
-  "brand": "Annie Design",
+  "brand": "Haus Anima Studio",
   "nav": {
     "try": "ลองเลย",
     "language": "English"
   },
   "home": {
     "eyebrow": "สำหรับห้องในประเทศไทย",
-    "headline": "ห้องของคุณ เปลี่ยนไม่กี่อย่าง และรู้ว่าซื้อได้ที่ไหน",
+    "headline": "ออกแบบห้องของคุณใหม่ไปพร้อมกับ Haus Anima Studio",
     "lead": "อัปโหลดรูปห้อง เลือกสไตล์ แล้วรับห้องเดิมกลับมาในลุคใหม่ ด้วยของที่หาซื้อได้จริงในไทย พร้อมรายการสั้น ๆ ว่าเปลี่ยนอะไรบ้าง",
     "cta": "ลองกับรูปของคุณ",
     "beforeLabel": "ก่อน",
     "afterLabel": "หลัง",
     "placeholder": "ภาพก่อนและหลังของจริงจะอยู่ตรงนี้เมื่อสไตล์แรกพร้อม",
-    "principle": "ไม่ต้องรีโนเวท แค่สี่อย่างกับรูปที่ดีกว่าเดิม",
     "demoCta": "ดูต้นแบบอินโดจีน"
   },
   "try": {
@@ -21,6 +20,23 @@
     "uploadLabel": "รูปถ่ายห้อง",
     "uploadHint": "ห้องเดียว แสงธรรมชาติถ้าเป็นไปได้ ไฟล์ JPEG หรือ PNG ไม่เกิน 10 MB",
     "styleLabel": "สไตล์",
+    "colors": {
+      "primary": "สีหลัก",
+      "accent": "สีเน้น",
+      "curatedPalettes": "ชุดสีที่คัดสรร",
+      "customHex": "รหัส HEX กำหนดเอง",
+      "chooseColor": "เลือกสี",
+      "chooseCustomColor": "เลือกสีกำหนดเอง",
+      "hexCode": "รหัส HEX",
+      "paletteNames": {
+        "warmSand": "ทรายโทนอุ่น",
+        "sageGreen": "เขียวเสจ",
+        "terracotta": "เทอร์ราคอตตา",
+        "slateCharcoal": "ชาร์โคลสเลต",
+        "deepNavy": "น้ำเงินกรมท่าเข้ม",
+        "mustardGold": "ทองมัสตาร์ด"
+      }
+    },
     "styles": {
       "dopamine-decor": "โดพามีน เดคอร์เหนือกาลเวลา",
       "indochine-vintage": "อินโดจีน วินเทจ",
@@ -40,7 +56,8 @@
     "notWired": "ระบบสร้างภาพยังไม่ได้เชื่อมต่อในเวอร์ชันนี้"
   },
   "shop": {
-    "eyebrow": "เลือกซื้อของในห้อง · ต้นแบบ",
+    "eyebrow": "เลือกซื้อของในห้อง",
+    "downloadImage": "ดาวน์โหลดรูปภาพ",
     "title": "สำรวจห้องนี้",
     "lead": "เลื่อนกรอบสี่เหลี่ยมไปวางบนวัตถุ ปรับขนาดได้ แล้วค้นหาบริเวณนั้น",
     "imageAlt": "ภาพตัวอย่างห้องพร้อมกรอบเลือกทรงสี่เหลี่ยม",
@@ -56,6 +73,7 @@
     "matchEyebrow": "สินค้าที่แนะนำ",
     "confidence": "ความมั่นใจในการตรวจจับ",
     "closeProducts": "ปิดรายการสินค้า",
+    "viewStoreDetails": "ดูรายละเอียดร้านค้า",
     "visitVendor": "ไปที่ร้าน {vendor}",
     "noMatches": "ยังไม่มีสินค้าแนะนำสำหรับรายการนี้",
     "mockCatalogNote": "รายการตัวอย่างเท่านั้น ยังไม่ได้ตรวจสอบราคาและสินค้าที่มีจำหน่าย",

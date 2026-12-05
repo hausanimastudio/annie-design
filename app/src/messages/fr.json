@@ -1,0 +1,87 @@
+{
+  "brand": "Haus Anima Studio",
+  "nav": {
+    "try": "Essayer",
+    "language": "Langue"
+  },
+  "home": {
+    "eyebrow": "Des pièces où l’on se sent chez soi",
+    "headline": "Réinventez votre pièce avec Haus Anima Studio.",
+    "lead": "Téléversez une photo de votre pièce. Choisissez un style qui vous plaît. Retrouvez la même pièce, réaménagée avec des objets que vous pouvez trouver en ligne.",
+    "cta": "Essayer avec votre photo",
+    "beforeLabel": "Avant",
+    "afterLabel": "Après",
+    "placeholder": "Les vraies photos avant/après apparaîtront ici dès que le premier style sera prêt.",
+    "demoCta": "Voir le prototype indochinois"
+  },
+  "try": {
+    "title": "Essayer",
+    "uploadLabel": "Photo de la pièce",
+    "uploadHint": "Une seule pièce, de préférence à la lumière du jour. JPEG ou PNG jusqu’à 10 Mo.",
+    "styleLabel": "Style",
+    "colors": {
+      "primary": "Couleur principale",
+      "accent": "Couleur d’accent",
+      "curatedPalettes": "Palettes sélectionnées",
+      "customHex": "Code HEX personnalisé",
+      "chooseColor": "Choisir une couleur",
+      "chooseCustomColor": "Choisir une couleur personnalisée",
+      "hexCode": "Code HEX",
+      "paletteNames": {
+        "warmSand": "Sable chaud",
+        "sageGreen": "Vert sauge",
+        "terracotta": "Terracotta",
+        "slateCharcoal": "Gris ardoise",
+        "deepNavy": "Bleu marine profond",
+        "mustardGold": "Jaune moutarde"
+      }
+    },
+    "styles": {
+      "dopamine-decor": "Déco dopamine intemporelle",
+      "indochine-vintage": "Indochine vintage",
+      "japandi": "Japandi",
+      "tropical-brutalism": "Brutalisme tropical",
+      "modern-minimalism": "Minimalisme moderne",
+      "tropical-bohemian": "Bohème tropicale"
+    },
+    "generate": "Redécorer cette pièce",
+    "generating": "Encore un instant. Cela peut prendre jusqu’à une minute.",
+    "freeLeft": "Il vous reste {n} essais gratuits",
+    "resultTitle": "Voici votre pièce",
+    "shopResult": "Voir les produits de cette pièce",
+    "shopResultHint": "Ouvrez l’image de la pièce et déplacez le cadre carré dessus.",
+    "saveResultError": "Impossible de conserver cette image pour voir les produits. Veuillez la générer à nouveau.",
+    "errorGeneric": "Cela n’a pas fonctionné. Essayez avec une autre photo.",
+    "notWired": "La génération d’images n’est pas encore activée sur ce déploiement."
+  },
+  "shop": {
+    "eyebrow": "Acheter pour cette pièce",
+    "downloadImage": "Télécharger l’image",
+    "title": "Explorez cette pièce.",
+    "lead": "Placez le cadre carré sur un objet, ajustez sa taille si nécessaire, puis lancez la recherche dans cette zone.",
+    "imageAlt": "Aperçu d’une pièce avec un cadre de sélection carré.",
+    "lensLabel": "Afficher le cadre carré",
+    "lensActive": "Cadre carré activé",
+    "lensInstruction": "Déplacez le cadre carré sur la zone de votre choix.",
+    "scanRoom": "Analyser la pièce",
+    "scanning": "Analyse de la pièce…",
+    "scanHint": "Analysez l’image pour trouver des meubles et des objets de décoration.",
+    "scanResultCount": "{n} éléments trouvés · touchez un cadre pour voir les produits correspondants.",
+    "scanError": "Impossible d’analyser cette pièce. Veuillez réessayer.",
+    "viewProducts": "voir les produits correspondants",
+    "matchEyebrow": "Sélection de produits",
+    "confidence": "Fiabilité de la détection",
+    "closeProducts": "Fermer les produits correspondants",
+    "viewStoreDetails": "Voir les détails du magasin",
+    "visitVendor": "Visiter {vendor}",
+    "noMatches": "Aucune suggestion de produit pour cet élément pour le moment.",
+    "mockCatalogNote": "Suggestions de démonstration uniquement. Les prix et la disponibilité n’ont pas été vérifiés.",
+    "searchThisArea": "Rechercher dans cette zone",
+    "lensName": "Faites glisser le cadre pour sélectionner un objet",
+    "resizeLens": "Redimensionner le cadre carré"
+  },
+  "footer": {
+    "consult": "Besoin d’un plan pour tout le logement ?",
+    "consultLink": "Parler à Annie"
+  }
+}

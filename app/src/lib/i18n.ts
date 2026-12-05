@@ -3,12 +3,21 @@
 import { cookies } from "next/headers";
 import en from "@/messages/en.json";
 import th from "@/messages/th.json";
+import nl from "@/messages/nl.json";
+import fr from "@/messages/fr.json";
+import es from "@/messages/es.json";
 
-export const LOCALES = ["en", "th"] as const;
+export const LOCALES = ["en", "th", "nl", "fr", "es"] as const;
 export type Locale = (typeof LOCALES)[number];
 export const LOCALE_COOKIE = "locale";
 
-const messages: Record<Locale, typeof en> = { en, th: th as unknown as typeof en };
+const messages: Record<Locale, typeof en> = {
+  en,
+  th: th as unknown as typeof en,
+  nl: nl as unknown as typeof en,
+  fr: fr as unknown as typeof en,
+  es: es as unknown as typeof en,
+};
 
 export async function getLocale(): Promise<Locale> {
   const store = await cookies();

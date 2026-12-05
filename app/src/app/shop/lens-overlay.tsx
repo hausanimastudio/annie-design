@@ -99,7 +99,14 @@ const HANDLE_SIGNS: Record<Corner, { x: number; y: number }> = {
   se: { x: 1, y: 1 },
 };
 
-function LensOverlaySession({ generatedImageUrl, strings: t }: { generatedImageUrl: string; strings: ShopStrings }) {
+type LensOverlayProps = {
+  generatedImageUrl: string;
+  strings: ShopStrings;
+  canDownloadImage: boolean;
+  onDownloadImage: () => void;
+};
+
+function LensOverlaySession({ generatedImageUrl, strings: t, canDownloadImage, onDownloadImage }: LensOverlayProps) {
   const stageRef = useRef<HTMLDivElement>(null);
   const interactionRef = useRef<Interaction | null>(null);
   const currentRequestIdRef = useRef(0);
@@ -331,46 +338,55 @@ function LensOverlaySession({ generatedImageUrl, strings: t }: { generatedImageU
               cursor: "grab",
               pointerEvents: "none",
             }}
-              onPointerDown={beginDrag}
-              onLostPointerCapture={() => { interactionRef.current = null; }}
+            onPointerDown={beginDrag}
+            onLostPointerCapture={() => { interactionRef.current = null; }}
+          >
+            <span className="pointer-events-none absolute -top-7 left-0 whitespace-nowrap rounded-md bg-ink/90 px-2 py-1 text-xs font-medium text-white shadow">{t.lensName}</span>
+            <svg aria-hidden="true" viewBox="0 0 48 48" className="pointer-events-auto absolute left-1/2 top-1/2 h-12 w-12 -translate-x-1/2 -translate-y-1/2 animate-pulse drop-shadow-[0_0_8px_rgba(255,255,255,.95)]">
+              <circle cx="24" cy="24" r="13" fill="rgba(24,20,18,.24)" stroke="#ffffff" strokeWidth="2" />
+              <circle cx="24" cy="24" r="3" fill="#ffffff" stroke="#ffffff" strokeWidth="1.5" />
+              <path d="M24 2v9M24 37v9M2 24h9M37 24h9" stroke="#ffffff" strokeWidth="2.5" strokeLinecap="round" />
+            </svg>
+            {(["nw", "ne", "sw", "se"] as const).map((corner) => {
+              const position = {
+                nw: "-left-2 -top-2",
+                ne: "-right-2 -top-2",
+                sw: "-bottom-2 -left-2",
+                se: "-bottom-2 -right-2",
+              }[corner];
+              return (
+                <button
+                  key={corner}
+                  type="button"
+                  aria-label={t.resizeLens}
+                  onPointerDown={(event) => beginResize(event, corner)}
+                  className={`absolute ${position} h-4 w-4 touch-none rounded-[3px] border-2 border-accent bg-white shadow-md`}
+                  style={{ cursor: `${corner}-resize`, pointerEvents: "auto" }}
+                />
+              );
+            })}
+            <button
+              type="button"
+              onPointerDown={(event) => event.stopPropagation()}
+              onClick={searchThisArea}
+              disabled={isScanning}
+              className="absolute bottom-2 left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-ink/90 px-3 py-2 text-xs font-semibold text-white shadow-lg transition hover:bg-accent disabled:opacity-70 sm:bottom-3 sm:px-4 sm:text-sm"
+              style={{ cursor: "pointer", pointerEvents: "auto" }}
             >
-              <span className="pointer-events-none absolute -top-7 left-0 whitespace-nowrap rounded-md bg-ink/90 px-2 py-1 text-xs font-medium text-white shadow">{t.lensName}</span>
-              <svg aria-hidden="true" viewBox="0 0 48 48" className="pointer-events-auto absolute left-1/2 top-1/2 h-12 w-12 -translate-x-1/2 -translate-y-1/2 animate-pulse drop-shadow-[0_0_8px_rgba(255,255,255,.95)]">
-                <circle cx="24" cy="24" r="13" fill="rgba(24,20,18,.24)" stroke="#ffffff" strokeWidth="2" />
-                <circle cx="24" cy="24" r="3" fill="#ffffff" stroke="#ffffff" strokeWidth="1.5" />
-                <path d="M24 2v9M24 37v9M2 24h9M37 24h9" stroke="#ffffff" strokeWidth="2.5" strokeLinecap="round" />
-              </svg>
-              {(["nw", "ne", "sw", "se"] as const).map((corner) => {
-                const position = {
-                  nw: "-left-2 -top-2",
-                  ne: "-right-2 -top-2",
-                  sw: "-bottom-2 -left-2",
-                  se: "-bottom-2 -right-2",
-                }[corner];
-                return (
-                   <button
-                    key={corner}
-                    type="button"
-                    aria-label={t.resizeLens}
-                    onPointerDown={(event) => beginResize(event, corner)}
-                    className={`absolute ${position} h-4 w-4 touch-none rounded-[3px] border-2 border-accent bg-white shadow-md`}
-                    style={{ cursor: `${corner}-resize`, pointerEvents: "auto" }}
-                  />
-                );
-              })}
-              <button
-                type="button"
-                onPointerDown={(event) => event.stopPropagation()}
-                onClick={searchThisArea}
-                disabled={isScanning}
-                className="absolute bottom-2 left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-ink/90 px-3 py-2 text-xs font-semibold text-white shadow-lg transition hover:bg-accent disabled:opacity-70 sm:bottom-3 sm:px-4 sm:text-sm"
-                style={{ cursor: "pointer", pointerEvents: "auto" }}
-                >
-                {isScanning && <span aria-hidden="true" className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white/40 border-t-white" />}
-                {isScanning ? t.scanning : t.searchThisArea}
-                  
-              </button>
+              {isScanning && <span aria-hidden="true" className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white/40 border-t-white" />}
+              {isScanning ? t.scanning : t.searchThisArea}
+            </button>
           </div>
+          {canDownloadImage && (
+            <button
+              type="button"
+              onPointerDown={(event) => event.stopPropagation()}
+              onClick={onDownloadImage}
+              className="absolute bottom-3 right-3 z-[60] inline-flex items-center justify-center rounded-full bg-accent px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              {t.downloadImage}
+            </button>
+          )}
         </div>
       </div>
 
@@ -400,7 +416,7 @@ function LensOverlaySession({ generatedImageUrl, strings: t }: { generatedImageU
                         <h3 className="mt-1 line-clamp-2 text-sm font-semibold leading-snug text-ink">{product.title}</h3>
                         <p className="mt-2 text-sm font-medium text-accent">{product.price}</p>
                         <a href={product.shopLink} target="_blank" rel="noreferrer" className="mt-3 inline-flex w-fit items-center gap-2 rounded-full bg-accent px-3.5 py-2 text-xs font-semibold text-white transition hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
-                          View Store Details <span aria-hidden="true">↗</span>
+                          {t.viewStoreDetails} <span aria-hidden="true">↗</span>
                         </a>
                       </div>
                     </div>
@@ -418,6 +434,6 @@ function LensOverlaySession({ generatedImageUrl, strings: t }: { generatedImageU
   );
 }
 
-export default function LensOverlay(props: { generatedImageUrl: string; strings: ShopStrings }) {
+export default function LensOverlay(props: LensOverlayProps) {
   return <LensOverlaySession key={props.generatedImageUrl} {...props} />;
 }

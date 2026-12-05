@@ -1,18 +1,17 @@
 {
-  "brand": "Annie Design",
+  "brand": "Haus Anima Studio",
   "nav": {
     "try": "Try it",
     "language": "ภาษาไทย"
   },
   "home": {
-    "eyebrow": "For rooms in Thailand",
-    "headline": "Your room, a few better choices, and where to buy them.",
-    "lead": "Upload a photo of a room. Pick a style. Get the same room back, styled with things you can actually buy here, with a short list of what changed.",
+    "eyebrow": "For Rooms Ready to Feel Like Home",
+    "headline": "Redesign your room together with Haus Anima Studio.",
+    "lead": "Upload a photo of your room. Pick a style that you like. Get the same room back, that is styled with things you can actually find available online.",
     "cta": "Try it with your photo",
     "beforeLabel": "Before",
     "afterLabel": "After",
     "placeholder": "A real before and after goes here once the first style is ready.",
-    "principle": "Not a renovation. Four things and a better photo.",
     "demoCta": "View the Indochine prototype"
   },
   "try": {
@@ -20,6 +19,23 @@
     "uploadLabel": "Photo of the room",
     "uploadHint": "One room, daylight if you can, JPEG or PNG up to 10 MB.",
     "styleLabel": "Style",
+    "colors": {
+      "primary": "Primary Color",
+      "accent": "Accent Color",
+      "curatedPalettes": "Curated Palettes",
+      "customHex": "Custom HEX",
+      "chooseColor": "Choose a color",
+      "chooseCustomColor": "Choose a custom color",
+      "hexCode": "HEX code",
+      "paletteNames": {
+        "warmSand": "Warm Sand",
+        "sageGreen": "Sage Green",
+        "terracotta": "Terracotta",
+        "slateCharcoal": "Slate Charcoal",
+        "deepNavy": "Deep Navy",
+        "mustardGold": "Mustard Gold"
+      }
+    },
     "styles": {
       "dopamine-decor": "Timeless Dopamine Decor",
       "indochine-vintage": "Indochine Vintage",
@@ -39,7 +55,8 @@
     "notWired": "Image generation is not connected on this deployment yet."
   },
   "shop": {
-    "eyebrow": "Shop this room · prototype",
+    "eyebrow": "Shop this room",
+    "downloadImage": "Download image",
     "title": "Explore this room.",
     "lead": "Position the square lens over an object, resize it if needed, then search that area.",
     "imageAlt": "Room preview with a square selection frame.",
@@ -55,6 +72,7 @@
     "matchEyebrow": "Curated matches",
     "confidence": "Detection confidence",
     "closeProducts": "Close product matches",
+    "viewStoreDetails": "View Store Details",
     "visitVendor": "Visit {vendor}",
     "noMatches": "There are no catalog suggestions for this item yet.",
     "mockCatalogNote": "Demo suggestions only. Prices and product availability have not been verified.",

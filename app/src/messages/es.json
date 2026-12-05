@@ -1,0 +1,87 @@
+{
+  "brand": "Haus Anima Studio",
+  "nav": {
+    "try": "Pruébalo",
+    "language": "Idioma"
+  },
+  "home": {
+    "eyebrow": "Espacios que ya se sienten como en casa",
+    "headline": "Rediseña tu habitación junto con Haus Anima Studio.",
+    "lead": "Sube una foto de tu habitación. Elige un estilo que te guste. Recibirás la misma habitación, renovada con objetos que puedes encontrar en línea.",
+    "cta": "Pruébalo con tu foto",
+    "beforeLabel": "Antes",
+    "afterLabel": "Después",
+    "placeholder": "Aquí aparecerán fotos reales del antes y el después cuando esté listo el primer estilo.",
+    "demoCta": "Ver el prototipo Indochine"
+  },
+  "try": {
+    "title": "Pruébalo",
+    "uploadLabel": "Foto de la habitación",
+    "uploadHint": "Una habitación, con luz natural si es posible. JPEG o PNG de hasta 10 MB.",
+    "styleLabel": "Estilo",
+    "colors": {
+      "primary": "Color principal",
+      "accent": "Color de acento",
+      "curatedPalettes": "Paletas seleccionadas",
+      "customHex": "Código HEX personalizado",
+      "chooseColor": "Elegir un color",
+      "chooseCustomColor": "Elegir un color personalizado",
+      "hexCode": "Código HEX",
+      "paletteNames": {
+        "warmSand": "Arena cálida",
+        "sageGreen": "Verde salvia",
+        "terracotta": "Terracota",
+        "slateCharcoal": "Gris pizarra",
+        "deepNavy": "Azul marino intenso",
+        "mustardGold": "Amarillo mostaza"
+      }
+    },
+    "styles": {
+      "dopamine-decor": "Decoración dopamine atemporal",
+      "indochine-vintage": "Indochine vintage",
+      "japandi": "Japandi",
+      "tropical-brutalism": "Brutalismo tropical",
+      "modern-minimalism": "Minimalismo moderno",
+      "tropical-bohemian": "Bohemio tropical"
+    },
+    "generate": "Renueva esta habitación",
+    "generating": "Estamos trabajando. Puede tardar hasta un minuto.",
+    "freeLeft": "Te quedan {n} pruebas gratis",
+    "resultTitle": "Así queda tu habitación",
+    "shopResult": "Ver productos de esta habitación",
+    "shopResultHint": "Abre la imagen y mueve el marco cuadrado sobre ella.",
+    "saveResultError": "No pudimos guardar esta imagen para ver los productos. Vuelve a generarla.",
+    "errorGeneric": "No se pudo completar. Prueba con otra foto.",
+    "notWired": "La generación de imágenes aún no está disponible en este despliegue."
+  },
+  "shop": {
+    "eyebrow": "Compra para esta habitación",
+    "downloadImage": "Descargar imagen",
+    "title": "Explora esta habitación.",
+    "lead": "Coloca el marco cuadrado sobre un objeto, ajusta su tamaño si hace falta y busca en esa zona.",
+    "imageAlt": "Vista previa de una habitación con un marco de selección cuadrado.",
+    "lensLabel": "Mostrar marco cuadrado",
+    "lensActive": "Marco cuadrado activado",
+    "lensInstruction": "Mueve el marco cuadrado a cualquier zona de la habitación.",
+    "scanRoom": "Analizar habitación",
+    "scanning": "Analizando la habitación…",
+    "scanHint": "Analiza la imagen para encontrar muebles y objetos decorativos.",
+    "scanResultCount": "Se encontraron {n} elementos · toca un marco para ver productos similares.",
+    "scanError": "No se pudo analizar esta habitación. Inténtalo de nuevo.",
+    "viewProducts": "ver productos similares",
+    "matchEyebrow": "Productos seleccionados",
+    "confidence": "Confianza de detección",
+    "closeProducts": "Cerrar productos similares",
+    "viewStoreDetails": "Ver detalles de la tienda",
+    "visitVendor": "Visitar {vendor}",
+    "noMatches": "Todavía no hay sugerencias de productos para este elemento.",
+    "mockCatalogNote": "Solo son sugerencias de demostración. No se han verificado los precios ni la disponibilidad.",
+    "searchThisArea": "Buscar en esta zona",
+    "lensName": "Arrastra el marco para seleccionar un objeto",
+    "resizeLens": "Cambiar el tamaño del marco cuadrado"
+  },
+  "footer": {
+    "consult": "¿Quieres un plan para toda la vivienda?",
+    "consultLink": "Habla con Annie"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "brand": "Haus Anima Studio",
+  "nav": {
+    "try": "Probeer het",
+    "language": "Taal"
+  },
+  "home": {
+    "eyebrow": "Voor kamers die als thuis aanvoelen",
+    "headline": "Geef je kamer samen met Haus Anima Studio een nieuwe look.",
+    "lead": "Upload een foto van je kamer. Kies een stijl die je mooi vindt. Je krijgt dezelfde kamer terug, ingericht met spullen die je online kunt vinden.",
+    "cta": "Probeer het met je eigen foto",
+    "beforeLabel": "Voor",
+    "afterLabel": "Na",
+    "placeholder": "Hier verschijnen echte voor- en nafoto’s zodra de eerste stijl klaar is.",
+    "demoCta": "Bekijk het Indochine-prototype"
+  },
+  "try": {
+    "title": "Probeer het",
+    "uploadLabel": "Foto van de kamer",
+    "uploadHint": "Eén kamer, liefst bij daglicht, JPEG of PNG tot 10 MB.",
+    "styleLabel": "Stijl",
+    "colors": {
+      "primary": "Hoofdkleur",
+      "accent": "Accentkleur",
+      "curatedPalettes": "Geselecteerde kleurenpaletten",
+      "customHex": "Aangepaste HEX-code",
+      "chooseColor": "Kies een kleur",
+      "chooseCustomColor": "Kies een aangepaste kleur",
+      "hexCode": "HEX-code",
+      "paletteNames": {
+        "warmSand": "Warm zand",
+        "sageGreen": "Saliegroen",
+        "terracotta": "Terracotta",
+        "slateCharcoal": "Leigrijs",
+        "deepNavy": "Donker marineblauw",
+        "mustardGold": "Mosterdgeel"
+      }
+    },
+    "styles": {
+      "dopamine-decor": "Tijdloos dopamine-interieur",
+      "indochine-vintage": "Indochine vintage",
+      "japandi": "Japandi",
+      "tropical-brutalism": "Tropisch brutalisme",
+      "modern-minimalism": "Modern minimalisme",
+      "tropical-bohemian": "Tropisch bohemian"
+    },
+    "generate": "Geef deze kamer een nieuwe stijl",
+    "generating": "Even geduld. Dit duurt maximaal een minuut.",
+    "freeLeft": "{n} gratis pogingen over",
+    "resultTitle": "Zo ziet je kamer eruit",
+    "shopResult": "Bekijk producten in deze kamer",
+    "shopResultHint": "Open de kamerafbeelding en verplaats het vierkante kader.",
+    "saveResultError": "We konden deze afbeelding niet bewaren om producten te bekijken. Genereer de afbeelding opnieuw.",
+    "errorGeneric": "Dat is niet gelukt. Probeer een andere foto.",
+    "notWired": "Beeldgeneratie is op deze implementatie nog niet aangesloten."
+  },
+  "shop": {
+    "eyebrow": "Shop deze kamer",
+    "downloadImage": "Afbeelding downloaden",
+    "title": "Ontdek deze kamer.",
+    "lead": "Plaats het vierkante zoekkader op een object, pas het formaat zo nodig aan en zoek in dat gebied.",
+    "imageAlt": "Voorbeeld van een kamer met een vierkant selectiekader.",
+    "lensLabel": "Vierkant kader tonen",
+    "lensActive": "Vierkant kader ingeschakeld",
+    "lensInstruction": "Verplaats het vierkante kader naar een plek in de kamer.",
+    "scanRoom": "Kamer scannen",
+    "scanning": "Kamer wordt gescand…",
+    "scanHint": "Scan de afbeelding om meubels en decoratie te vinden.",
+    "scanResultCount": "{n} interieuritems gevonden · tik op een kader om matches te bekijken.",
+    "scanError": "We konden deze kamer niet scannen. Probeer het opnieuw.",
+    "viewProducts": "bekijk passende producten",
+    "matchEyebrow": "Geselecteerde matches",
+    "confidence": "Detectiebetrouwbaarheid",
+    "closeProducts": "Productmatches sluiten",
+    "viewStoreDetails": "Bekijk winkeldetails",
+    "visitVendor": "Bezoek {vendor}",
+    "noMatches": "Er zijn nog geen productsuggesties voor dit item.",
+    "mockCatalogNote": "Dit zijn demosuggesties. Prijzen en beschikbaarheid zijn niet gecontroleerd.",
+    "searchThisArea": "Zoek in dit gebied",
+    "lensName": "Sleep om een object te kaderen",
+    "resizeLens": "Vierkant zoekkader vergroten of verkleinen"
+  },
+  "footer": {
+    "consult": "Wil je een plan voor de hele woning?",
+    "consultLink": "Praat met Annie"
+  }
+}

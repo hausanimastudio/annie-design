@@ -12,7 +12,7 @@ const sans = Instrument_Sans({ variable: "--font-sans", subsets: ["latin"], weig
 const thai = Noto_Sans_Thai({ variable: "--font-thai", subsets: ["thai"], weight: ["400", "500", "600"] });
 
 export const metadata: Metadata = {
-  title: "Annie Design",
+  title: "Haus Anima Studio",
   description: "Your room, a few better choices, and where to buy them.",
 };
 
