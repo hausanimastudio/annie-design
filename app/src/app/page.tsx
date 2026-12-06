@@ -4,10 +4,10 @@ import { getLocale, getMessages } from "@/lib/i18n";
 export default async function Home() {
   const t = getMessages(await getLocale());
   return (
-    <section className="relative isolate grid gap-10 py-16 md:grid-cols-2 md:items-center">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -bottom-[1cm] z-0 overflow-hidden">
+    <section className="relative isolate grid min-h-[calc(100svh-10rem)] content-center gap-10 py-12 md:grid-cols-[0.95fr_1.05fr] md:items-center md:gap-12">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -bottom-[1cm] z-0 overflow-visible">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/demo/moon-background.png" alt="" className="absolute -left-[calc(7vw+9cm)] -top-[2cm] w-[87.12vw] max-w-[1135.2px] opacity-50 mix-blend-multiply" />
+        <img src="/demo/moon-background.png" alt="" className="absolute left-0 top-0 w-[87.12vw] max-w-[1135.2px] opacity-50 mix-blend-multiply" />
       </div>
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 hidden xl:block">
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -25,12 +25,12 @@ export default async function Home() {
         </Link>
       </div>
       <div className="relative z-10 grid grid-cols-2 gap-3">
-        <figure className="relative aspect-[4/5] overflow-hidden border border-line bg-pale">
+        <figure className="relative aspect-[4/3] overflow-hidden border border-line bg-pale">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/demo/room-before.jpg" alt="Living room before redesign" className="absolute inset-0 h-full w-full object-cover" />
           <figcaption className="absolute inset-x-0 bottom-0 bg-white/85 p-3 text-xs text-muted">{t.home.beforeLabel}</figcaption>
         </figure>
-        <figure className="relative aspect-[4/5] overflow-hidden border border-line bg-pale">
+        <figure className="relative aspect-[4/3] overflow-hidden border border-line bg-pale">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/demo/room-after.jpeg" alt="Living room after redesign" className="absolute inset-0 h-full w-full object-cover" />
           <figcaption className="absolute inset-x-0 bottom-0 bg-white/85 p-3 text-xs text-muted">{t.home.afterLabel}</figcaption>
